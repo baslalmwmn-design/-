@@ -1,0 +1,8 @@
+{
+  "name": "حملة سفراء العليوات بالقطيف",
+  "description": "الموقع الرسمي وبوابة الحجوزات لحملة سفراء العليوات بالقطيف لتنظيم رحلات العمرة إلى مكة المكرمة والمدينة المنورة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

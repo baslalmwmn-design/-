@@ -1,0 +1,467 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered visitor or client profile with contact phone, auth method, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["google", "phone"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "admin"]
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "readBroadcastIds": {
+          "type": "array",
+          "description": "Bounded list of broadcast notification IDs marked read by this user (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "authMethod",
+        "role",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit campaign administrator registry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "createdAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Campaign travel program (Umrah, Madinah, Shrine visits, Nature trips).",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tripType": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "goHijri": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "goGreg": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "retHijri": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "retGreg": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "hotel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "airline": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "imgUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "order": {
+          "type": "number"
+        },
+        "soldOut": {
+          "type": "boolean"
+        },
+        "mealOption": {
+          "type": "string",
+          "enum": ["none", "free", "ondemand"]
+        },
+        "mealDesc": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "mealPrice": {
+          "type": "number"
+        },
+        "extraSeatPrice": {
+          "type": "number"
+        },
+        "transportOnly": {
+          "type": "boolean"
+        },
+        "transportOnlyPrice": {
+          "type": "number"
+        },
+        "prices": {
+          "type": "object"
+        },
+        "features": {
+          "type": "array"
+        },
+        "legs": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "destination",
+        "tripType",
+        "order",
+        "soldOut",
+        "prices",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HotelOption": {
+      "title": "HotelOption",
+      "description": "Hotel-only accommodation package.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "imgUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "order": {
+          "type": "number"
+        },
+        "prices": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "city", "order", "prices", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Client reservation containing rooms, visitor roster, pricing, and approval state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingCategory": {
+          "type": "string",
+          "enum": ["trip", "hotel"]
+        },
+        "tripKey": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tripTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "hotelId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "hotelTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "goDate": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "retDate": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "nights": {
+          "type": "number"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "transportOnly": {
+          "type": "boolean"
+        },
+        "extraSeats": {
+          "type": "number"
+        },
+        "extraMeals": {
+          "type": "number"
+        },
+        "rooms": {
+          "type": "object"
+        },
+        "visitors": {
+          "type": "array"
+        },
+        "total": {
+          "type": "number"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "cancelled"]
+        },
+        "busNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "roomNos": {
+          "type": "object"
+        },
+        "mealAdj": {
+          "type": "object"
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "invoiceData": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "bookingCategory",
+        "tripTitle",
+        "phone",
+        "rooms",
+        "visitors",
+        "total",
+        "approved",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationMessage": {
+      "title": "NotificationMessage",
+      "description": "Status update or admin message delivered to a specific client or broadcast to all clients.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["status", "message", "broadcast"]
+        },
+        "bookingId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "message",
+        "type",
+        "senderName",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SettingsDocument": {
+      "title": "SettingsDocument",
+      "description": "Site design configuration and admin operational settings (invoices, sheets, bus seating).",
+      "type": "object",
+      "properties": {
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["updatedAt"]
+    },
+    "SheetMeta": {
+      "title": "SheetMeta",
+      "description": "Metadata and links for campaign manifests and sheets.",
+      "type": "object",
+      "properties": {
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered client profiles and notification preferences."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized campaign administrators."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/Program" },
+      "description": "Publicly readable campaign trip programs, admin-managed."
+    },
+    "/hotels/{hotelId}": {
+      "schema": { "$ref": "#/entities/HotelOption" },
+      "description": "Publicly readable hotel-only packages, admin-managed."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Client reservations scoped to owner and admins."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationMessage" },
+      "description": "Client notifications and admin announcements."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SettingsDocument" },
+      "description": "Public siteConfig and admin-only operational configs."
+    },
+    "/sheetMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/SheetMeta" },
+      "description": "Admin-only sheet metadata and manifest links."
+    }
+  }
+}

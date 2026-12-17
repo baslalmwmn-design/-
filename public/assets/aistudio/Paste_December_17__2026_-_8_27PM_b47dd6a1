@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>قافلة نور الكرار - الحجز</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#232323; --night:#12291a; --night2:#1f4a2a;
+  --accent:#b8863b; --accent-soft:#e9cb8e;
+  --paper:#ffffff; --paper-line:#e9e9e7;
+  --white:#fff; --danger:#a8402c; --ok:#1f7a55; --warn:#c78a2e;
+  --radius-lg:20px; --radius-md:16px; --radius-sm:12px; --radius-full:999px;
+  --sh-soft:0 4px 18px rgba(20,30,20,.08); --sh-deep:0 18px 42px rgba(15,25,16,.24);
+  --sh-card:0 1px 3px rgba(20,30,20,.06); --sh-hover:0 22px 46px rgba(20,30,20,.16);
+  --muted:#6d6d6a;
+  --brand-green:#2f7a3f; --brand-green-deep:#1f5c2c;
+  --gold-grad:linear-gradient(135deg,#dcb26c,#a8763a);
+  --gold-grad-deep:linear-gradient(135deg,#c99a4e,#8f6427);
+  --cta-grad:linear-gradient(120deg,var(--brand-green-deep),var(--brand-green) 55%,var(--accent));
+  --night-grad:linear-gradient(160deg,var(--night) 0%,var(--night2) 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;direction:rtl;-webkit-font-smoothing:antialiased}
+h1,.display{font-family:'Cairo',sans-serif;letter-spacing:-.3px}
+::selection{background:var(--accent-soft);color:var(--night)}
+/* ══════════ LOADING ══════════ */
+.lnd-loading{position:fixed;inset:0;z-index:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% -5%,#fffdf7 0%,#faf6ec 55%,#f2e6c9 100%);transition:opacity .4s ease,visibility .4s ease}
+.lnd-loading.hide{opacity:0;visibility:hidden;pointer-events:none}
+.lnd-spinner{width:42px;height:42px;border:3px solid rgba(184,134,59,.18);border-top-color:var(--accent);border-radius:50%;animation:lndSpin .8s linear infinite}
+@keyframes lndSpin{to{transform:rotate(360deg)}}
+.lnd-loading-txt{color:var(--ink);font-size:13.5px;font-weight:700}
+.topbar-logo{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:6px;border:1px solid rgba(233,203,142,.6)}
+/* ══════════ WIZARD ══════════ */
+.topbar{position:sticky;top:0;z-index:40;background:var(--night-grad);padding:11px 16px;box-shadow:0 6px 22px rgba(0,0,0,.32);border-bottom:1px solid rgba(233,203,142,.22)}
+.topbar-inner{max-width:560px;margin:0 auto}
+.topbar-title{color:var(--accent-soft);font-family:'Amiri',serif;letter-spacing:0;font-size:19px;font-weight:700;text-align:center;margin-bottom:9px}
+.steps{display:flex;gap:6px}
+.step-seg{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+.step-seg.done{background:var(--gold-grad)}
+.step-seg.current::after{content:'';position:absolute;inset:0;width:55%;background:var(--accent-soft);border-radius:4px}
+.step-labels{display:flex;justify-content:space-between;margin-top:7px}
+.step-label{font-size:11px;color:rgba(255,255,255,.5);font-weight:700}
+.step-label.active{color:var(--accent-soft)}
+.wizard{max-width:560px;margin:0 auto;padding:16px 14px 20px}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-size:17px;font-weight:800;margin:22px 0 12px;display:flex;align-items:center;gap:10px;color:var(--night2)}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(to left,transparent,var(--accent))}
+.section-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 14px;line-height:1.7}
+.hero-arch{position:relative;overflow:hidden;background:var(--night-grad);border-radius:24px 24px 60px 60px/24px 24px 34px 34px;padding:26px 20px 30px;text-align:center;box-shadow:var(--sh-deep)}
+.hero-arch::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e9cb8e' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-arch::after{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:var(--gold-grad)}
+.hero-title{color:var(--white);font-family:'Amiri',serif;font-size:24px;font-weight:700;line-height:1.4;margin-bottom:9px;position:relative}
+.hero-title .occ{color:var(--accent-soft)}
+.hero-sub{color:rgba(255,255,255,.82);font-size:11.5px;font-weight:600;line-height:1.8;position:relative}
+.feature-strip{display:flex;gap:7px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.feature-strip::-webkit-scrollbar{display:none}
+.feature-strip .fi{flex:0 0 auto;white-space:nowrap;background:var(--white);border:1px solid var(--paper-line);border-radius:20px;padding:7px 13px;font-size:11.5px;font-weight:700;color:var(--night2)}
+.feature-strip .fi.wide{background:#fbf1de;border-color:var(--accent-soft);color:#8a5c14}
+.mode-tabs{display:flex;gap:8px;background:#fff;border:1.5px solid var(--paper-line);border-radius:16px;padding:6px;margin:16px 0}
+.mode-tab{flex:1;border:none;background:none;font-family:inherit;font-weight:800;font-size:13px;padding:11px 8px;border-radius:11px;cursor:pointer;color:var(--muted)}
+.mode-tab.active{background:var(--night-grad);color:#fff}
+.room-block{background:var(--white);border:2px solid var(--paper-line);border-radius:var(--radius-lg);padding:18px 16px;margin-bottom:14px;position:relative;animation:fadeIn .3s ease;box-shadow:var(--sh-card)}
+.room-block-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.room-block-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.room-number-badge{background:var(--gold-grad);color:#2b1c08;font-size:12px;font-weight:800;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.remove-room-btn{background:#fdecea;border:1.5px solid #f3c9c2;color:var(--danger);border-radius:8px;padding:5px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--night2)}
+select,input[type=number],input[type=tel],input[type=text],input[type=date]{width:100%;padding:12px 14px;border:1.5px solid var(--paper-line);border-radius:var(--radius-sm);font-family:inherit;font-size:16px;color:var(--ink);background:#f7f8f5;margin-bottom:12px;appearance:none;transition:border-color .15s,background .15s,box-shadow .15s}
+select:focus,input:focus{outline:none;border-color:var(--brand-green);background:#fff;box-shadow:0 0 0 3px rgba(47,122,63,.14)}
+.room-price-tag{background:linear-gradient(135deg,#eef6f0,#e2f0e6);border:1.5px solid rgba(47,122,63,.22);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.room-price-tag .rpt-label{font-size:12.5px;color:var(--muted);font-weight:600}
+.room-price-tag .rpt-amount{font-size:17px;font-weight:900;color:var(--brand-green-deep)}
+.add-room-btn{width:100%;padding:14px;background:var(--white);border:2px dashed var(--accent);border-radius:var(--radius-md);color:var(--accent);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px}
+.add-room-btn:active{background:#fdf6ea}
+.extra-seats-box{background:var(--white);border-radius:var(--radius-lg);padding:20px 18px;box-shadow:var(--sh-soft);margin-bottom:16px}
+.transport-only-box{background:#f0f9f6;border:2px solid var(--ok);border-radius:var(--radius-lg);padding:20px 18px;box-shadow:var(--sh-soft);margin-bottom:16px}
+.transport-only-box .section-title{color:var(--ok)}
+.transport-only-box .to-badge{display:inline-block;background:var(--ok);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;margin-inline-start:8px}
+.counter-row{display:flex;align-items:center;gap:14px}
+.counter-btn{width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.counter-btn.minus{border:2px solid var(--paper-line);background:#fff;color:var(--muted)}
+.counter-btn.plus{border:none;background:var(--gold-grad);color:#2b1c08;box-shadow:0 4px 12px rgba(184,134,59,.35)}
+.counter-val{font-size:21px;font-weight:900;min-width:30px;text-align:center;color:var(--night2)}
+.price-box{background:var(--night-grad);color:#fff;border-radius:var(--radius-lg);padding:20px 22px;text-align:center;margin-bottom:6px;position:relative;overflow:hidden;box-shadow:var(--sh-deep)}
+.price-box::after{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:var(--gold-grad)}
+.price-box .label{font-size:12.5px;opacity:.78;margin-bottom:4px}
+.price-box .amount{font-family:'Amiri',serif;font-size:36px;font-weight:700;color:var(--accent-soft)}
+.price-box .amount span{font-family:'Cairo',sans-serif;font-size:15px;font-weight:500;margin-right:4px;color:#fff}
+.price-breakdown{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.pb-item{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-size:11.5px}
+.visitor-card{border:1.5px solid var(--paper-line);border-right:4px solid var(--accent);border-radius:var(--radius-md);margin-bottom:12px;background:#fff;overflow:hidden;box-shadow:var(--sh-card);transition:box-shadow .2s}
+.visitor-card.open{box-shadow:var(--sh-hover)}
+.visitor-card.extra-seat{border-right-color:var(--night2)}
+.vc-head{width:100%;background:none;border:none;cursor:pointer;text-align:right;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:inherit}
+.vc-head-title{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.vc-head-sub{font-size:11px;color:var(--muted);font-weight:600}
+.vc-chevron{color:var(--muted);font-size:18px;transition:transform .2s;flex-shrink:0}
+.visitor-card.open .vc-chevron{transform:rotate(180deg)}
+.vc-badge{background:var(--gold-grad);color:#2b1c08;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px}
+.vc-badge.extra{background:var(--night2);color:#fff}
+.vc-body{display:none;padding:0 14px 16px}
+.visitor-card.open .vc-body{display:block}
+.vc-body input,.vc-body select{margin-bottom:10px;padding:10px 12px;font-size:16px}
+.dob-row{display:flex;gap:8px;margin-bottom:10px;direction:ltr}
+.dob-row input{flex:1;width:auto;margin-bottom:0;text-align:center;padding:10px 4px}
+.vc-body label{font-size:12.5px;margin-bottom:4px}
+.vc-err{display:none;background:#fdecea;border:1.5px solid var(--danger);color:var(--danger);font-size:12.5px;font-weight:700;border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.7}
+.vc-err.show{display:block}
+input.field-error,select.field-error{border-color:var(--danger)!important;background:#fdecea!important}
+.field-err-msg{display:none;color:var(--danger);font-size:11.5px;font-weight:700;margin:-6px 0 10px}
+.field-err-msg.show{display:block}
+.final-summary,.phone-section{background:var(--white);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--sh-soft);margin-bottom:16px}
+.final-summary .fs-title{font-size:14.5px;font-weight:800;margin-bottom:10px;color:var(--night2)}
+.phone-section label{font-size:15px;margin-bottom:10px}
+.phone-section input{font-size:18px;font-weight:700;text-align:center;letter-spacing:2px;border-width:2px;border-color:var(--brand-green);background:#fff;margin-bottom:0}
+.submit-btn{width:100%;padding:18px;background:var(--cta-grad);color:#fff;border:none;border-radius:var(--radius-lg);font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 16px 34px rgba(31,92,44,.35);display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.submit-btn:active{transform:translateY(1px)}
+.nav-bar{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:50;background:#fff;border:1.5px solid var(--paper-line);border-radius:20px;box-shadow:var(--sh-hover);padding:12px 14px;max-width:536px;width:calc(100% - 24px);margin:14px auto 0}
+.nav-warning{text-align:center;font-size:12.5px;font-weight:700;color:var(--danger);max-height:0;overflow:hidden;transition:all .25s}
+.nav-warning.show{max-height:30px;margin-bottom:8px}
+.nav-buttons{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.nav-buttons button{flex:1;min-height:56px;padding:16px 12px;border:none;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#btnBack{background:var(--paper);border:1.5px solid var(--paper-line)!important;flex:0 0 32%;color:var(--night2)}
+#btnNext{background:var(--cta-grad);color:#fff;flex:1 1 auto;font-size:18px;box-shadow:0 10px 24px rgba(31,92,44,.32)}
+.nav-buttons button:active{opacity:.9;transform:scale(.97)}
+.contact-bar{background:var(--night-grad);padding:22px 18px;text-align:center;color:rgba(255,255,255,.7);font-size:13px;margin-top:10px}
+.contact-bar a{color:var(--accent-soft);text-decoration:none;font-weight:700}
+.contact-numbers{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.setup-note{background:#fff3cd;border:1.5px solid #f5c344;color:#5a4400;font-size:12px;font-weight:700;padding:10px 14px;border-radius:10px;margin:0 0 12px;line-height:1.7}
+/* ══════════ استجابة الشاشات — جوال / آيفون / لابتوب ══════════ */
+@media (min-width:640px){
+  .wizard{max-width:600px;padding:22px 20px 26px}
+  .topbar-inner,.nav-buttons{max-width:600px}
+}
+@media (min-width:900px){
+  body{background:radial-gradient(ellipse at 50% -10%,#fbf7ec,var(--paper) 55%)}
+  .wizard{max-width:640px}
+  .nav-bar{max-width:600px}
+}
+/* ══════════════════════════════════════════════════════════════
+   🏠 الصفحة الرئيسية الجديدة (نفس شاشة الترحيب سابقاً) + صفحة الرحلات
+   ══════════════════════════════════════════════════════════════ */
+#homePage,#tripsPage{background:var(--paper);min-height:100vh}
+.site-nav{position:sticky;top:0;z-index:60;background:rgba(250,246,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--paper-line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-brand{display:flex;align-items:center;gap:11px;font-family:'Amiri',serif;letter-spacing:0;font-weight:700;font-size:17.5px;color:var(--night2);flex-shrink:0}
+.nav-brand-logo{width:38px;height:38px;border-radius:12px;background:var(--night-grad);border:1px solid rgba(233,203,142,.5);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;flex-shrink:0}
+.nav-brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.nav-links{display:none;list-style:none;gap:2px;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .15s;padding:9px 15px;border-radius:var(--radius-full)}
+.nav-links a:hover{background:rgba(0,0,0,.05);color:var(--night2)}
+.nav-links a.active{color:var(--ink);background:rgba(0,0,0,.07);font-weight:800}
+.nav-cta{display:none;background:var(--cta-grad);color:#fff;border:none;border-radius:var(--radius-full);padding:11px 24px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s;flex-shrink:0;box-shadow:0 6px 16px rgba(31,92,44,.3)}
+.nav-cta:hover{box-shadow:0 10px 22px rgba(31,92,44,.4);transform:translateY(-1px)}
+@media (min-width:860px){ .nav-cta{display:inline-block} }
+.nav-toggle{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--radius-full);border:1.5px solid var(--paper-line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.nav-mobile-panel{display:none;flex-direction:column;gap:2px;background:#fff;border-top:1px solid var(--paper-line);padding:10px 18px 16px}
+.nav-mobile-panel.open{display:flex}
+.nav-mobile-panel a{padding:12px 4px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border-bottom:1px solid var(--paper-line)}
+.nav-mobile-panel a:last-child{border-bottom:none}
+@media (min-width:860px){ .nav-links{display:flex} .nav-toggle{display:none} }
+.hero2{width:100%;padding:0 24px;text-align:center;position:relative;overflow:hidden;min-height:560px}
+@media (min-width:900px){ .hero2{min-height:640px} }
+.hero2-collage{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--cta-grad)}
+.hero2-collage-panel{position:absolute;top:0;bottom:0;background-size:cover;background-position:center;transition:background-image .3s}
+.hero2-collage-panel.p1{right:0;width:44%;clip-path:polygon(0 0,100% 0,68% 100%,0 100%);opacity:.95}
+.hero2-collage-panel.p2{right:24%;width:52%;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%);opacity:.5;filter:blur(1.5px)}
+.hero2-collage-panel.p3{left:0;width:44%;clip-path:polygon(32% 0,100% 0,100% 100%,0 100%);opacity:.95}
+.hero2-collage-wash{position:absolute;inset:0;background:radial-gradient(ellipse 60% 65% at 50% 45%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.62) 42%,rgba(255,255,255,.18) 66%,transparent 80%)}
+.hero2-el{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:88%;max-width:640px}
+.hero2-custom-text{position:absolute;z-index:2;font-weight:800;font-size:15px;color:var(--night2);max-width:80%;text-align:center;white-space:pre-wrap;transform:translate(-50%,-50%);left:50%;top:50%}
+.hero2-icon{width:84px;height:84px;margin:0 auto 26px;border-radius:22px;background:var(--night-grad);border:1.5px solid rgba(233,203,142,.55);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:var(--sh-deep);overflow:hidden}
+.hero2-icon img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.hero2 h1{font-family:'Amiri',serif;letter-spacing:0;font-weight:700;font-size:clamp(26px,4vw,44px);line-height:1.4;color:var(--night2);margin-bottom:16px;max-width:780px;margin-inline:auto}
+.hero2 h1 .accent{color:var(--accent)}
+.hero2 p.sub{max-width:560px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8;font-weight:600}
+.hero2-ctas{max-width:460px;margin:34px auto 0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.hero2-card{background:none;border:none;padding:0;cursor:pointer;transition:transform .15s}
+.hero2-card .btn2{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:var(--radius-full);font-family:inherit;font-weight:800;font-size:15px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.hero2-card .btn2 .ico{font-size:18px}
+.hero2-card.primary .btn2{background:var(--cta-grad);color:#fff;box-shadow:0 12px 28px rgba(31,92,44,.38)}
+.hero2-card.primary .btn2:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(31,92,44,.46)}
+.hero2-card.secondary .btn2{background:rgba(255,255,255,.9);color:var(--brand-green-deep);border:1.5px solid var(--brand-green)}
+.hero2-card.secondary .btn2:hover{background:#fff;transform:translateY(-2px)}
+.latest-trips{max-width:1180px;margin:0 auto;padding:36px 24px 20px}
+.lt-heading{text-align:center;font-family:'Amiri',serif;font-weight:700;font-size:clamp(24px,3vw,32px);color:var(--ink);margin-bottom:26px}
+.lt-category{margin-bottom:24px}
+.lt-cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lt-cat-title{font-weight:800;font-size:15px;color:var(--ink)}
+.lt-cat-nav{display:flex;gap:6px}
+.lt-cat-nav button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--paper-line);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .15s}
+.lt-cat-nav button:hover{background:var(--paper-line)}
+.lt-cat-track{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:4px;scrollbar-width:none}
+.lt-cat-track::-webkit-scrollbar{display:none}
+.lt-item{flex:0 0 auto;width:110px;text-align:center}
+.lt-item-img{width:110px;height:110px;border-radius:16px;background-size:cover;background-position:center;background-color:var(--paper-line);box-shadow:var(--sh-card);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--muted)}
+.lt-item-cap{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.site-footer{background:#fff;color:var(--ink);margin-top:56px;position:relative;border-top:1px solid var(--paper-line)}
+.site-footer::before{content:'';position:absolute;top:-3px;right:0;left:0;height:3px;background:var(--cta-grad)}
+.footer-grid{max-width:1180px;margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:1fr;gap:36px}
+@media (min-width:760px){ .footer-grid{grid-template-columns:1.4fr 1fr 1fr} }
+.footer-col h3{color:var(--brand-green-deep);font-family:'Amiri',serif;font-size:16px;font-weight:700;margin-bottom:16px;letter-spacing:.2px}
+.footer-col.brand-col p{font-size:13px;line-height:1.9;color:var(--muted);margin-top:10px;max-width:340px}
+.footer-contact-line{display:flex;align-items:center;gap:9px;font-size:13px;margin-bottom:12px;color:var(--ink)}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:13px;cursor:pointer;transition:color .15s}
+.footer-links a:hover{color:var(--brand-green)}
+.footer-social{display:flex;gap:10px;flex-wrap:wrap}
+.footer-social a{width:36px;height:36px;border-radius:10px;background:var(--paper-line);display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;color:var(--night2);transition:background .15s,color .15s}
+.footer-social a:hover{background:var(--brand-green);color:#fff}
+.footer-bottom{border-top:1px solid var(--paper-line);text-align:center;padding:20px 12px;font-size:12px;color:var(--muted)}
+/* صفحة الرحلات المتاحة */
+.trips-breadcrumb{max-width:1180px;margin:0 auto;padding:18px 24px 0;font-size:12.5px;color:var(--muted);font-weight:700}
+.trips-breadcrumb a{color:var(--muted);text-decoration:none;cursor:pointer}
+.trips-breadcrumb a:hover{color:var(--night2)}
+.trips-header{max-width:1180px;margin:0 auto;padding:18px 24px 6px;text-align:center}
+.trips-header h1{font-family:'Amiri',serif;letter-spacing:0;font-weight:700;font-size:clamp(30px,4vw,42px);color:var(--night2)}
+.trips-header p{color:var(--muted);font-size:14.5px;font-weight:600;margin-top:8px}
+.trips-mode-tabs{max-width:420px;margin:20px auto 0}
+.trips-filter-bar{max-width:1000px;margin:28px auto 0;padding:8px;background:#fff;border:1px solid var(--paper-line);border-radius:var(--radius-lg);box-shadow:var(--sh-hover);display:grid;grid-template-columns:1fr;gap:2px}
+@media (min-width:760px){ .trips-filter-bar{grid-template-columns:1fr 1fr auto;align-items:stretch;gap:0;max-width:600px;border-radius:var(--radius-full)} }
+.tf-field{padding:12px 18px;border-radius:var(--radius-md);transition:background .15s}
+.tf-field+.tf-field{border-top:1px solid var(--paper-line)}
+@media (min-width:760px){ .tf-field{padding:8px 20px;border-radius:var(--radius-full);border-left:1px solid var(--paper-line);display:flex;flex-direction:column;justify-content:center} .tf-field+.tf-field{border-top:none} .tf-field:hover{background:#f9f3e4} }
+.tf-field label{font-size:11px;color:var(--night2);font-weight:800;margin-bottom:2px;display:block}
+.tf-field select,.tf-field input{margin-bottom:0;border:none;background:none;padding:2px 0;font-size:13.5px;font-weight:600}
+.tf-field select:focus,.tf-field input:focus{outline:none}
+.tf-search-btn{width:100%;background:var(--cta-grad);color:#fff;border:none;border-radius:var(--radius-md);padding:14px 30px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;margin:2px 0 0;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px rgba(31,92,44,.28)}
+@media (min-width:760px){ .tf-search-btn{width:auto;border-radius:var(--radius-full);margin:2px} }
+.tf-search-btn:hover{box-shadow:0 10px 24px rgba(31,92,44,.38);transform:translateY(-1px)}
+.trips-list{max-width:1180px;margin:44px auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 22px}
+.trip-list-card{background:none;border:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s}
+.trip-list-img-wrap{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:1/1;background:var(--night-grad)}
+.trip-list-img{width:100%;height:100%;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:rgba(233,203,142,.5);font-size:44px;transition:transform .35s ease}
+.trip-list-card:hover .trip-list-img{transform:scale(1.06)}
+.trip-badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:6px 13px;border-radius:var(--radius-full);background:rgba(255,255,255,.94);color:var(--night2);box-shadow:var(--sh-card);z-index:2}
+.trip-badge.out{background:rgba(168,64,44,.94);color:#fff}
+.trip-list-body{flex:1;padding:14px 2px 0}
+.trip-top-row{display:block;margin-bottom:4px}
+.trip-name{font-family:'Cairo',sans-serif;letter-spacing:-.3px;font-size:15.5px;font-weight:800;color:var(--night2);display:block}
+.trip-desc{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.trip-meta-grid{display:flex;flex-wrap:wrap;gap:5px 14px;margin-bottom:10px}
+.trip-meta-item{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.trip-meta-item .ic{color:var(--accent);flex-shrink:0}
+.trip-bottom-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:none;padding-top:2px}
+.trip-price{font-size:12px;color:var(--muted);font-weight:700}
+.trip-price b{font-size:16.5px;color:var(--night2);font-weight:900}
+.trip-book-btn{background:var(--cta-grad);color:#fff;border:none;border-radius:var(--radius-full);padding:9px 19px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:transform .15s;box-shadow:0 4px 12px rgba(31,92,44,.28)}
+.trip-book-btn:hover{transform:translateY(-1px)}
+.trip-book-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.trips-empty{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--muted);font-weight:700}
+#backHomeBtn{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:9px}
+
+/* ===== تحسينات الجوال – B A ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe,svg,canvas{max-width:100%}
+*{-webkit-tap-highlight-color:transparent}
+a,button,.btn2,.mode-tab,.counter-btn,.hero2-card{touch-action:manipulation}
+@media (max-width:640px){
+  .hero2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:560px;padding:44px 16px}
+  .hero2-el{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:100%!important;margin:0!important}
+  .hero2 h1{font-size:clamp(21px,6.4vw,32px)!important;line-height:1.45!important;overflow-wrap:anywhere}
+  .hero2 .sub{font-size:15px;line-height:1.7}
+  .hero2-ctas{flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:320px;margin:4px auto 0}
+  .hero2-card,.hero2-card .btn2{width:100%}
+  .hero2-card .btn2{white-space:normal;padding:15px 20px;min-height:52px}
+  .nav-inner{padding-inline:12px;gap:8px}
+  .nav-brand{min-width:0;font-size:15px}
+  .nav-brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .footer-grid{grid-template-columns:1fr!important;gap:22px;text-align:center}
+  .footer-links,.footer-social{justify-content:center;align-items:center}
+  .lt-categories,.mode-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lt-categories::-webkit-scrollbar,.mode-tabs::-webkit-scrollbar{display:none}
+  input,select,textarea{font-size:16px!important}
+  .counter-btn{min-width:44px;min-height:44px}
+  .submit-btn{font-size:16px;padding:16px}
+}
+@media (min-width:641px){
+  #homePage[style*="block"]{display:flex!important;flex-direction:column;min-height:100vh}
+  #homePage>*{flex-shrink:0}
+  #latestTripsSection{flex:1 0 auto}
+  #siteFooter{margin-top:auto}
+}
+</style>
+</head>
+<body>
+<div id="pageTop"></div>
+<div class="lnd-loading" id="lndLoading">
+  <div class="lnd-spinner"></div>
+  <div class="lnd-loading-txt">انتظر عزيزي...</div>
+</div>
+<!-- ══════════════════════════ الصفحة الرئيسية ══════════════════════════ -->
+<div id="homePage" style="display:none">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <div class="nav-brand" id="navBrand"><div class="nav-brand-logo" id="navBrandLogo">🕋</div> <span id="navBrandText">قافلة نور الكرار</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a onclick="goHome()">الرئيسية</a></li>
+        <li><a onclick="goTrips()">الرحلات</a></li>
+        <li><a onclick="scrollToSection('siteFooter')">تواصل معنا</a></li>
+      </ul>
+      <button type="button" class="nav-cta" onclick="goTrips()">احجز الآن</button>
+      <button type="button" class="nav-toggle" onclick="toggleNavMobile()">☰</button>
+    </div>
+    <div class="nav-mobile-panel" id="navMobilePanel">
+      <a onclick="goHome()">الرئيسية</a>
+      <a onclick="goTrips()">الرحلات</a>
+      <a onclick="scrollToSection('siteFooter')">تواصل معنا</a>
+    </div>
+  </nav>
+  <section class="hero2" id="heroSection">
+    <div class="hero2-collage" id="heroCollage">
+      <div class="hero2-collage-panel p1" id="heroCollage1"></div>
+      <div class="hero2-collage-panel p2" id="heroCollage2"></div>
+      <div class="hero2-collage-panel p3" id="heroCollage3"></div>
+      <div class="hero2-collage-wash"></div>
+    </div>
+    <div class="hero2-el" data-el="icon" id="heroElIcon">
+      <div class="hero2-icon" id="heroIcon">🕋</div>
+    </div>
+    <div class="hero2-el" data-el="title" id="heroElTitle">
+      <h1 id="lndTitle">مرحباً بك في موقع الحجز لدى<br><span class="accent">مكتب نور الكرار لتنظيم الرحلات</span></h1>
+    </div>
+    <div class="hero2-el" data-el="sub" id="heroElSub">
+      <p class="sub" id="lndSub">احجز رحلتك بكل سهولة خلال دقائق — اختر البرنامج، حدد الغرف، وأرسل بياناتك مباشرة.</p>
+    </div>
+    <div class="hero2-el" data-el="ctas" id="heroElCtas">
+    <div class="hero2-ctas">
+      <div class="hero2-card primary" onclick="goTrips()">
+        <button type="button" class="btn2"><span class="ico">📝</span><span id="lndBookBtnTxt">اضغط للحجز</span></button>
+      </div>
+      <div class="hero2-card secondary" onclick="openHowToVideo()">
+        <button type="button" class="btn2"><span class="ico">🎥</span><span id="lndVidBtnTxt">مشاهدة الفيديو</span></button>
+      </div>
+    </div>
+    </div>
+    <div id="heroCustomTextsWrap"></div>
+  </section>
+  <section class="latest-trips" id="latestTripsSection">
+    <h2 class="lt-heading" id="latestTripsHeading">أحدث الرحلات</h2>
+    <div class="lt-categories" id="latestTripsCategories"></div>
+  </section>
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-grid">
+      <div class="footer-col brand-col">
+        <h3 id="footBrandTitle">مكتب نور الكرار</h3>
+        <p id="footBrandText">متخصصون في تنظيم الرحلات الدينية والسياحية بأفضل الخدمات وأعلى معايير الجودة.</p>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <div id="footContactLines"></div>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a onclick="goHome()">الرئيسية</a></li>
+          <li><a onclick="goTrips()">الرحلات</a></li>
+        </ul>
+        <h3 style="margin-top:18px">تابعنا</h3>
+        <div class="footer-social" id="footSocialLinks"></div>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footBottomText">© قافلة نور الكرار لتنظيم الرحلات — جميع الحقوق محفوظة</div>
+  </footer>
+</div>
+<!-- ══════════════════════════ صفحة الرحلات المتاحة ══════════════════════════ -->
+<div id="tripsPage" style="display:none">
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <div class="nav-brand"><div class="nav-brand-logo" id="navBrandLogo2">🕋</div> <span id="navBrandText2">قافلة نور الكرار</span></div>
+      <ul class="nav-links">
+        <li><a onclick="goHome()">الرئيسية</a></li>
+        <li><a class="active" onclick="goTrips()">الرحلات</a></li>
+        <li><a onclick="goHome();setTimeout(()=>scrollToSection('siteFooter'),60)">تواصل معنا</a></li>
+      </ul>
+      <button type="button" class="nav-cta" onclick="goTrips()">احجز الآن</button>
+      <button type="button" class="nav-toggle" onclick="toggleNavMobile()">☰</button>
+    </div>
+  </nav>
+  <div class="trips-breadcrumb"><a onclick="goHome()">الرئيسية</a> / الرحلات المتاحة</div>
+  <div class="trips-header">
+    <h1 id="tripsPageTitle">الرحلات المتاحة</h1>
+    <p id="tripsPageSub">اختر الرحلة المناسبة لك واحجز مقعدك الآن</p>
+  </div>
+  <div class="mode-tabs trips-mode-tabs" id="tripsModeTabs" style="display:none">
+    <button type="button" class="mode-tab active" data-mode="trip" onclick="switchBookingMode('trip')">🚌 الرحلات</button>
+    <button type="button" class="mode-tab" data-mode="hotel" onclick="switchBookingMode('hotel')">🏨 حجز سكن فقط</button>
+  </div>
+  <div class="trips-list" id="tripsListWrap"></div>
+</div>
+<div id="wizardWrap" style="display:none">
+<div class="topbar">
+  <div class="topbar-inner">
+    <button type="button" id="backHomeBtn" onclick="goTrips()">→ رجوع لكل الرحلات</button>
+    <div class="topbar-title" id="topbarTitle">🕋 قافلة نور الكرار</div>
+    <div class="steps">
+      <div class="step-seg current" data-seg="1"></div>
+      <div class="step-seg" data-seg="2"></div>
+    </div>
+    <div class="step-labels">
+      <span class="step-label active" data-lab="1" id="stepLab1">الغرف</span>
+      <span class="step-label" data-lab="2" id="stepLab2">المسافرون</span>
+    </div>
+  </div>
+</div>
+<div class="wizard">
+  <div class="step-panel active" id="step1" data-step="1">
+    <div id="tripContextBox">
+      <div class="hero-arch">
+        <h1 class="hero-title" id="heroTitleBase">رحلة <span class="occ">مكة المكرمة</span></h1>
+        <p class="hero-sub" id="heroSub" style="display:none"></p>
+      </div>
+      <div class="feature-strip" id="featureStripWizard" style="display:none"></div>
+    </div>
+    <div class="transport-only-box" id="transportOnlyBox" style="display:none">
+      <div class="section-title">🚌 نقل فقط (بدون سكن) <span class="to-badge">خيار مستقل</span></div>
+      <div class="section-hint">هذا الخيار لمن يبي المواصلات (ذهاب وعودة) فقط بدون حجز غرفة أو سكن بالفندق — <strong>لا تحتاج تحجز أي غرفة</strong> عشان تستخدم هذا الخيار.</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+        <button type="button" class="counter-btn minus" onclick="changeTransportOnly(-1)">−</button>
+        <span id="toS" data-val="0" class="counter-val">0</span>
+        <button type="button" class="counter-btn plus" onclick="changeTransportOnly(1)">+</button>
+      </div>
+      <div style="font-size:13px;color:var(--muted)">💰 سعر النقل فقط: <strong id="transportPriceVal" style="color:var(--ink)"></strong> ريال للشخص</div>
+    </div>
+    <div id="roomsSectionWrap" style="display:none">
+      <div class="section-title">الغرف</div>
+      <div class="section-hint">اختر نوع كل غرفة — الأسعار تُحسب تلقائياً لكل شخص. (لو تبي نقل فقط بدون سكن، ارجع للخيار أعلاه ولا داعي لحجز غرفة)</div>
+      <div id="roomsList"></div>
+      <button type="button" class="add-room-btn" onclick="addRoom()"><span>➕</span> إضافة غرفة أخرى</button>
+    </div>
+    <div class="extra-seats-box" id="extraSeatsBox" style="display:none">
+      <div class="section-title" id="exSecTitle">كراسي إضافية</div>
+      <div class="section-hint" id="exSecHint">لإضافة أشخاص زيادة ضمن نفس حجز الغرف (يتطلب حجز غرفة واحدة على الأقل أولاً). إذا ما تبي حجز غرفة أبداً، استخدم خيار "نقل فقط" أعلاه.</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+        <button type="button" class="counter-btn minus" onclick="changeExtra(-1)">−</button>
+        <span id="exS" data-val="0" class="counter-val">0</span>
+        <button type="button" class="counter-btn plus" onclick="changeExtra(1)">+</button>
+      </div>
+      <div style="font-size:13px;color:var(--muted)" id="exPriceLine">💰 سعر الكرسي الإضافي: <strong id="extraPriceVal" style="color:var(--ink)"></strong> ريال للشخص</div>
+    </div>
+    <div id="hotelStepWrap" style="display:none">
+      <div class="section-title">🏨 تفاصيل الإقامة</div>
+      <div class="section-hint" id="hotelSecHint">حدد عدد الليالي وعدد الغرف المطلوبة.</div>
+      <div class="extra-seats-box" style="margin-bottom:16px">
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:10px">🌙 عدد الليالي</div>
+        <div class="counter-row">
+          <button type="button" class="counter-btn minus" onclick="changeNights(-1)">−</button>
+          <span id="nightsVal" data-val="1" class="counter-val">1</span>
+          <button type="button" class="counter-btn plus" onclick="changeNights(1)">+</button>
+        </div>
+      </div>
+      <div id="hotelRoomsList"></div>
+      <button type="button" class="add-room-btn" onclick="addHotelRoom()"><span>➕</span> إضافة غرفة أخرى</button>
+    </div>
+    <div class="price-box" id="priceBox" style="display:none">
+      <div class="label">إجمالي مبلغ الحجز</div>
+      <div class="amount"><span>ريال</span><span id="totalAmt">0</span></div>
+      <div class="price-breakdown" id="breakdown"></div>
+    </div>
+  </div>
+  <div class="step-panel" id="step2" data-step="2">
+    <div id="visitorsSection" style="display:none">
+      <div class="section-title" id="visSecTitle">بيانات المسافرين</div>
+      <div class="section-hint" id="visSecHint">اضغط على اسم كل مسافر لفتح بطاقته وتعبئة بياناته.</div>
+      <div id="vFields"></div>
+    </div>
+    <div class="final-summary">
+      <div class="fs-title">📋 ملخص الحجز</div>
+      <div class="price-box" style="margin-bottom:0">
+        <div class="label">إجمالي مبلغ الحجز</div>
+        <div class="amount"><span>ريال</span><span id="finalTotalAmt">0</span></div>
+        <div class="price-breakdown" id="finalBreakdown"></div>
+      </div>
+    </div>
+    <div class="phone-section">
+      <label id="phoneLbl">📱 رقم جوال التواصل (واتساب):</label>
+      <input type="tel" id="uPhone" placeholder="05xxxxxxxx" maxlength="10">
+      <div class="field-err-msg" id="phoneErr" style="margin-top:8px"></div>
+    </div>
+    <div id="submitSection">
+      <a id="waLink" href="javascript:void(0)" class="submit-btn" onclick="handleSubmit(this); return false;"><span>✅</span> <span id="submitBtnTxt">تأكيد الحجز وإرسال عبر واتساب</span></a>
+    </div>
+  </div>
+</div>
+<div class="nav-bar" id="navBar">
+  <div class="nav-warning" id="navWarning"></div>
+  <div class="nav-buttons">
+    <button id="btnBack" onclick="prevStep()">→ رجوع</button>
+    <button id="btnNext" onclick="nextStep()">التالي ←</button>
+  </div>
+</div>
+<div class="contact-bar">
+  <div>📞 للتواصل والاستفسار</div>
+  <div class="contact-numbers" id="contactNumbers"></div>
+  <div style="margin-top:10px;font-size:12px;opacity:.6" id="contactFootText">قافلة نور الكرار</div>
+</div>
+</div><!-- /wizardWrap -->
+<div id="toastLnd"></div>
+<!-- ══════════════════════════════════════════════════════════════
+     ⚙️ CONFIG — عدّل هذا القسم بالكامل قبل النشر
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+// 1) بيانات Firebase — استبدلها بإعدادات مشروعك (Firebase Console → Project settings → Web app)
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA9EJYhozkWCJvmQPtzeMZNY1GIJWiOqkM",
+  authDomain: "restaurant-111fa.firebaseapp.com",
+  projectId: "restaurant-111fa",
+  storageBucket: "restaurant-111fa.firebasestorage.app",
+  messagingSenderId: "228618547194",
+  appId: "1:228618547194:web:52b003cb777631bcea7e43"
+};
+// 2) رقم الواتساب الذي تصل إليه الحجوزات (بصيغة دولية بدون + أو 00)
+const MY_PHONE = "966555893815";
+// 3) رابط Discord Webhook (اختياري — اتركه فارغ "" لو ما تبي إشعارات Discord)
+const DISCORD_WEBHOOK = "";
+// 4) أرقام التواصل المعروضة أسفل الصفحة
+const CONTACT_NUMBERS = [
+  { label: "أبو رضا", tel: "0555893815" },
+  { label: "المكتب", tel: "0599971234" }
+];
+// 5) البرامج الافتراضية — تُستخدم فقط أول مرة لتعبئة لوحة الإدارة، بعدها كل شيء يُدار من هناك
+const DEFAULT_PROGRAMS = {
+  makkah: {
+    label: "رحلة مكة المكرمة",
+    nights: "يومان (ليلة واحدة)",
+    dates: "✈️ الذهاب: الخميس 7 ربيع الأول 1448هـ (20 أغسطس) - التحرك 8:00 صباحاً<br>🔙 العودة: السبت 9 ربيع الأول 1448هـ (22 أغسطس) - التحرك 8:00 صباحاً",
+    tripDays: 2,
+    tripLabel: "رحلة مكة المكرمة - يومان (ليلة واحدة) - قافلة نور الكرار",
+    soldOut: false,
+    hasAccommodation: true,
+    destination: "makkah",
+    tripType: "religious",
+    image: "",
+    prices: { 4:300, 3:320, 2:350, 1:450 },
+    extraPrice: 200,
+    transportPrice: 250,
+    features: ["🚌 مواصلات حديثة","🕌 إرشاد ديني قبل وخلال الرحلة","🧒 حضانة للأطفال خلال الرحلة","🍽️ وجبة غداء يوم الوصول","👤 كادر تطويف وخدمات عامة","⚠️ العدد محدود"],
+    order: 1
+  }
+};
+// 6) الفنادق الافتراضية لخيار "سكن فقط" — السعر لليلة الواحدة (فارغة حالياً — لا يوجد خيار سكن فقط)
+const DEFAULT_HOTELS = {};
+const ROOM_LABELS = { 5:'خماسي', 4:'رباعي', 3:'ثلاثي', 2:'ثنائي', 1:'فردي' };
+const DESTINATION_LABELS = { makkah:'مكة المكرمة', madinah:'المدينة المنورة', other:'وجهات أخرى' };
+const TRIPTYPE_LABELS = { religious:'رحلة دينية', recreational:'رحلة ترفيهية' };
+let PROGRAMS = {}; // يُملأ ديناميكياً من Firestore
+let HOTELS = {};   // فنادق "سكن فقط" — تُملأ ديناميكياً من Firestore
+let SITE_CONFIG = {};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+try{
+  const app = initializeApp(FIREBASE_CONFIG);
+  const db = getFirestore(app);
+  window.saveBookingToFirebase = async function(data){
+    try{ const ref = await addDoc(collection(db,"bookings"), {...data, createdAt: serverTimestamp()}); return ref.id; }
+    catch(e){ console.error(e); return null; }
+  };
+  window.loadSiteData = async function(){
+    // تحميل البرامج
+    try{
+      const q = query(collection(db,"programs"), orderBy("order","asc"));
+      const snap = await getDocs(q);
+      if(snap.empty){
+        // أول مرة: ابذر البرامج الافتراضية في Firestore حتى تظهر في لوحة الإدارة
+        for(const key of Object.keys(DEFAULT_PROGRAMS)){
+          await setDoc(doc(db,"programs",key), DEFAULT_PROGRAMS[key]);
+        }
+        window.PROGRAMS = JSON.parse(JSON.stringify(DEFAULT_PROGRAMS));
+      }else{
+        const p = {}; snap.forEach(d=>p[d.id]=d.data());
+        // تعبئة تلقائية لأي حقول جديدة أضيفت بالكود ولسا ما انحفظت بقاعدة البيانات
+        Object.keys(DEFAULT_PROGRAMS).forEach(key=>{
+          if(!p[key]) return;
+          const def = DEFAULT_PROGRAMS[key];
+          Object.keys(def).forEach(field=>{
+            if(field==='prices'){
+              // لا نعبّئ أي فئة سعر ناقصة من الرحلة الافتراضية — حذف الإدارة لسعر فئة (بوضعه 0) يعني تعطيلها عمداً،
+              // فقط نضيف كامل خانة "prices" لو كانت غير موجودة إطلاقاً (بيانات قديمة جداً قبل وجود هذا الحقل).
+              if(p[key].prices===undefined) p[key].prices = def.prices;
+            } else if(p[key][field]===undefined){
+              p[key][field] = def[field];
+            }
+          });
+        });
+        window.PROGRAMS = p;
+      }
+    }catch(e){ console.error(e); window.PROGRAMS = JSON.parse(JSON.stringify(DEFAULT_PROGRAMS)); }
+    // تحميل الفنادق (سكن فقط)
+    try{
+      const hq = query(collection(db,"hotels"), orderBy("order","asc"));
+      const hsnap = await getDocs(hq);
+      if(hsnap.empty){
+        for(const key of Object.keys(DEFAULT_HOTELS)){
+          await setDoc(doc(db,"hotels",key), DEFAULT_HOTELS[key]);
+        }
+        window.HOTELS = JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+      }else{
+        const h = {}; hsnap.forEach(d=>h[d.id]=d.data());
+        window.HOTELS = h;
+      }
+    }catch(e){ console.error(e); window.HOTELS = JSON.parse(JSON.stringify(DEFAULT_HOTELS)); }
+    // تحميل إعدادات الواجهة (الشاشة الترحيبية + الصفحة الرئيسية الجديدة)
+    try{
+      const sc = await getDoc(doc(db,"settings","siteConfig"));
+      window.SITE_CONFIG = sc.exists() ? sc.data() : {};
+    }catch(e){ window.SITE_CONFIG = {}; }
+    if(typeof window._onSiteDataLoaded==='function') window._onSiteDataLoaded();
+  };
+}catch(e){ console.error("Firebase init failed — تأكد من تعبئة FIREBASE_CONFIG أعلاه", e); }
+</script>
+<script>
+let selectedProgKey = null, selectedProg = null;
+let rooms = [], roomIdCounter = 0, currentStep = 1;
+const TOTAL_STEPS = 2;
+/* ══════ حجز سكن فقط (بدون رحلة) ══════ */
+let BOOKING_MODE = 'trip'; // 'trip' | 'hotel'
+let selectedHotelKey = null, selectedHotel = null;
+let hotelRooms = [], hotelRoomCtr = 0, hotelNights = 1;
+let CUR_PAGE = 'home'; // 'home' | 'trips' | 'wizard'
+function applyColors(c){
+  const map = { accent:'--accent', accentSoft:'--accent-soft', night:'--night', night2:'--night2', paper:'--paper', ink:'--ink' };
+  Object.keys(map).forEach(k=>{ if(c && c[k]) document.documentElement.style.setProperty(map[k], c[k]); });
+}
+function applyWizardTexts(w){
+  w = w || {};
+  if(w.footerText) { const el=document.getElementById('contactFootText'); if(el) el.textContent = w.footerText; }
+  if(w.stepLabels && w.stepLabels.length>=2){
+    document.getElementById('stepLab1').textContent = w.stepLabels[0];
+    document.getElementById('stepLab2').textContent = w.stepLabels[1];
+  }
+  if(w.roomsSecTitle) document.querySelector('#roomsSectionWrap .section-title').textContent = w.roomsSecTitle;
+  if(w.roomsSecHint) document.querySelector('#roomsSectionWrap .section-hint').textContent = w.roomsSecHint;
+  if(w.addRoomBtnText){ const b=document.querySelector('#roomsSectionWrap .add-room-btn'); if(b) b.lastChild.textContent=' '+w.addRoomBtnText; }
+  if(w.extraSeatsTitle) document.getElementById('exSecTitle').textContent = w.extraSeatsTitle;
+  if(w.extraSeatsHint) document.getElementById('exSecHint').textContent = w.extraSeatsHint;
+  if(w.visitorsSecTitle) document.getElementById('visSecTitle').textContent = w.visitorsSecTitle;
+  if(w.visitorsSecHint) document.getElementById('visSecHint').textContent = w.visitorsSecHint;
+  if(w.phoneLabel) document.getElementById('phoneLbl').textContent = w.phoneLabel;
+  if(w.submitBtnText) document.getElementById('submitBtnTxt').textContent = w.submitBtnText;
+  window._wizardTextsCache = w;
+}
+/* ══════════════════ الصفحة الرئيسية + صفحة الرحلات (التصميم الجديد) ══════════════════ */
+function showPage(name){
+  CUR_PAGE = name;
+  document.getElementById('homePage').style.display = name==='home' ? 'block' : 'none';
+  document.getElementById('tripsPage').style.display = name==='trips' ? 'block' : 'none';
+  document.getElementById('wizardWrap').style.display = name==='wizard' ? 'block' : 'none';
+  document.getElementById('navMobilePanel') && document.getElementById('navMobilePanel').classList.remove('open');
+  scrollToTop(true);
+}
+function goHome(){ showPage('home'); }
+window.goHome = goHome;
+function goTrips(){
+  showPage('trips');
+  renderTripsList();
+}
+window.goTrips = goTrips;
+function scrollToSection(id){
+  showPage('home');
+  setTimeout(()=>{
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 60);
+}
+window.scrollToSection = scrollToSection;
+function toggleNavMobile(){
+  const p = document.getElementById('navMobilePanel');
+  if(p) p.classList.toggle('open');
+}
+window.toggleNavMobile = toggleNavMobile;
+function openTripBooking(key){
+  BOOKING_MODE = 'trip';
+  showPage('wizard');
+  selectProgram(key);
+}
+window.openTripBooking = openTripBooking;
+function openHotelBooking(key){
+  BOOKING_MODE = 'hotel';
+  showPage('wizard');
+  selectHotel(key);
+}
+window.openHotelBooking = openHotelBooking;
+function _escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function renderFooterContact(){
+  const wrap = document.getElementById('footContactLines'); if(!wrap) return;
+  const c = window.SITE_CONFIG||{};
+  const nums = (c.contactNumbers && c.contactNumbers.length) ? c.contactNumbers : CONTACT_NUMBERS;
+  let html = nums.map(n=>`<div class="footer-contact-line">📞 <a href="tel:${_escHtml(n.tel)}" style="color:inherit;text-decoration:none">${_escHtml(n.label)}: ${_escHtml(n.tel)}</a></div>`).join('');
+  const footer = c.footer||{};
+  if(footer.emailLine) html += `<div class="footer-contact-line">✉️ ${_escHtml(footer.emailLine)}</div>`;
+  if(footer.addressLine) html += `<div class="footer-contact-line">📍 ${_escHtml(footer.addressLine)}</div>`;
+  wrap.innerHTML = html;
+}
+function renderFooterSocial(){
+  const wrap = document.getElementById('footSocialLinks'); if(!wrap) return;
+  const c = window.SITE_CONFIG||{};
+  const footer = c.footer||{};
+  const social = (Array.isArray(footer.social) && footer.social.length) ? footer.social : [
+    {icon:'💬', url:'https://wa.me/'+MY_PHONE}
+  ];
+  wrap.innerHTML = social.map(s=>`<a href="${_escHtml(s.url||'#')}" target="_blank" rel="noopener">${_escHtml(s.icon||'🔗')}</a>`).join('');
+}
+function _tripMinPrice(p){
+  if(p.hasAccommodation===false) return p.extraPrice||0;
+  const vals = Object.values(p.prices||{}).map(Number).filter(n=>n>0);
+  return vals.length ? Math.min(...vals) : (p.extraPrice||0);
+}
+function _passesDateFilter(prog){
+  const from = document.getElementById('tfDateFrom') ? document.getElementById('tfDateFrom').value : '';
+  const to = document.getElementById('tfDateTo') ? document.getElementById('tfDateTo').value : '';
+  if(!from && !to) return true;
+  if(!prog.departDate) return true; // لا يوجد تاريخ آلي مسجّل لهذه الرحلة — لا نستبعدها
+  if(from && prog.departDate < from) return false;
+  if(to && prog.departDate > to) return false;
+  return true;
+}
+function renderTripsList(){
+  const wrap = document.getElementById('tripsListWrap'); if(!wrap) return;
+  const filterBar = document.getElementById('tripsFilterBar');
+  const modeTabsEl = document.getElementById('tripsModeTabs');
+  if(modeTabsEl) modeTabsEl.style.display = (Object.keys(window.HOTELS||{}).length ? 'flex' : 'none');
+  if(modeTabsEl){
+    modeTabsEl.querySelectorAll('.mode-tab').forEach(t=>t.classList.toggle('active', t.dataset.mode===BOOKING_MODE));
+  }
+  if(BOOKING_MODE==='hotel'){
+    if(filterBar) filterBar.style.display='none';
+    const keys = Object.keys(window.HOTELS||{}).filter(k=>window.HOTELS[k].active!==false);
+    if(!keys.length){ wrap.innerHTML = '<div class="trips-empty">🏨 لا توجد فنادق متاحة حالياً</div>'; return; }
+    wrap.innerHTML = keys.map(key=>{
+      const h = window.HOTELS[key];
+      return `<div class="trip-list-card" onclick="openHotelBooking('${key}')">
+        <div class="trip-list-img-wrap">
+          <div class="trip-list-img" style="${h.image?`background-image:url('${h.image}')`:''}">${h.image?'':'🏨'}</div>
+          <span class="trip-badge">متاح</span>
+        </div>
+        <div class="trip-list-body">
+          <div class="trip-top-row"><span class="trip-name">🏨 ${_escHtml(h.label)}</span></div>
+          <div class="trip-desc">حجز إقامة فقط بدون رحلة — السعر أدناه للغرفة الواحدة لليلة الواحدة.</div>
+          <div class="trip-bottom-row">
+            <div class="trip-price">ابتداءً من <b>${(h.pricePerNight||0).toLocaleString()}</b> ريال</div>
+            <button type="button" class="trip-book-btn" onclick="event.stopPropagation();openHotelBooking('${key}')">حجز</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+  if(filterBar) filterBar.style.display='';
+  const dest = document.getElementById('tfDestination') ? document.getElementById('tfDestination').value : '';
+  const type = document.getElementById('tfType') ? document.getElementById('tfType').value : '';
+  let keys = Object.keys(window.PROGRAMS||{});
+  if(dest) keys = keys.filter(k=> (window.PROGRAMS[k].destination||'other')===dest );
+  if(type) keys = keys.filter(k=> (window.PROGRAMS[k].tripType||'religious')===type );
+  keys = keys.filter(k=> _passesDateFilter(window.PROGRAMS[k]) );
+  if(!keys.length){ wrap.innerHTML = '<div class="trips-empty">📭 لا توجد رحلات مطابقة لبحثك حالياً</div>'; return; }
+  wrap.innerHTML = keys.map(key=>{
+    const p = window.PROGRAMS[key];
+    const destLbl = p.siteName ? p.siteName : (DESTINATION_LABELS[p.destination] || 'وجهات أخرى');
+    const typeLbl = TRIPTYPE_LABELS[p.tripType] || 'رحلة دينية';
+    const noAcc = p.hasAccommodation===false;
+    const minPrice = _tripMinPrice(p);
+    const clickable = p.soldOut ? '' : ` onclick="openTripBooking('${key}')"`;
+    return `<div class="trip-list-card"${clickable}>
+      <div class="trip-list-img-wrap">
+        <div class="trip-list-img" style="${p.image?`background-image:url('${p.image}')`:''}">${p.image?'':'🕌'}</div>
+        <span class="trip-badge${p.soldOut?' out':''}">${p.soldOut?'نفذت':_escHtml(destLbl)}</span>
+      </div>
+      <div class="trip-list-body">
+        <div class="trip-top-row"><span class="trip-name">${_escHtml(p.label)}</span></div>
+        <div class="trip-desc">${_escHtml(p.nights||'')} · ${_escHtml(typeLbl)}${noAcc?' · بدون سكن':''}</div>
+        <div class="trip-meta-grid">
+          <div class="trip-meta-item"><span class="ic">🚌</span> حافلات حديثة ورسمية</div>
+        </div>
+        <div class="trip-bottom-row">
+          <div class="trip-price">ابتداءً من <b>${minPrice.toLocaleString()}</b> ريال</div>
+          <button type="button" class="trip-book-btn" ${p.soldOut?'disabled':''} onclick="event.stopPropagation();openTripBooking('${key}')">${p.soldOut?'نفذت':'حجز'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.renderTripsList = renderTripsList;
+function applySiteConfig(){
+  const c = window.SITE_CONFIG || {};
+  if(c.landingTitle) document.getElementById('lndTitle').innerHTML = c.landingTitle;
+  if(c.landingSubtitle) document.getElementById('lndSub').textContent = c.landingSubtitle;
+  if(c.bookBtnText) document.getElementById('lndBookBtnTxt').textContent = c.bookBtnText;
+  if(c.videoBtnText) document.getElementById('lndVidBtnTxt').textContent = c.videoBtnText;
+  const brandName = c.brandName || 'قافلة نور الكرار';
+  const nbt1=document.getElementById('navBrandText'), nbt2=document.getElementById('navBrandText2');
+  if(nbt1) nbt1.textContent = brandName;
+  if(nbt2) nbt2.textContent = brandName;
+  [document.getElementById('navBrandLogo'), document.getElementById('navBrandLogo2'), document.getElementById('heroIcon')].forEach(logoEl=>{
+    if(!logoEl) return;
+    if(c.landingLogoImage){ logoEl.innerHTML = '<img src="'+c.landingLogoImage+'" alt="الشعار">'; }
+    else if(c.landingLogo){ logoEl.textContent = c.landingLogo; }
+  });
+  if(c.landingLogoImage){
+    const imgs = document.querySelectorAll('#navBrandLogo img,#navBrandLogo2 img,#heroIcon img');
+    let loaded=0;
+    if(!imgs.length) hideLndLoading();
+    imgs.forEach(img=>{ img.addEventListener('load', hideLndLoading); img.addEventListener('error', hideLndLoading); });
+    setTimeout(hideLndLoading, 2500);
+  }
+  else { hideLndLoading(); }
+  applyColors(c.colors);
+  applyWizardTexts(c.wizard);
+  const tb = document.getElementById('topbarTitle');
+  const tbTxt = (c.wizard && c.wizard.topbarTitle) ? c.wizard.topbarTitle : '🕋 '+brandName;
+  if(tb) tb.innerHTML = (c.landingLogoImage ? '<img class="topbar-logo" src="'+c.landingLogoImage+'" alt="الشعار"> ' : '') + tbTxt;
+  window._videoUrl = c.videoUrl || '';
+  const contactWrap = document.getElementById('contactNumbers');
+  if(contactWrap){
+    if(c.contactNumbers && c.contactNumbers.length){
+      contactWrap.innerHTML = c.contactNumbers.map(x=>`<a href="tel:${x.tel}">${x.label}: ${x.tel}</a>`).join('');
+    } else {
+      contactWrap.innerHTML = CONTACT_NUMBERS.map(cn=>`<a href="tel:${cn.tel}">${cn.label}: ${cn.tel}</a>`).join('');
+    }
+  }
+  const tp = c.tripsPage||{};
+  const tpt=document.getElementById('tripsPageTitle'), tps=document.getElementById('tripsPageSub');
+  if(tpt) tpt.textContent = tp.title || 'الرحلات المتاحة';
+  if(tps) tps.textContent = tp.sub || 'اختر الرحلة المناسبة لك واحجز مقعدك الآن';
+  const footer = c.footer||{};
+  const fbt=document.getElementById('footBrandTitle'), fbx=document.getElementById('footBrandText'), fbb=document.getElementById('footBottomText');
+  if(fbt) fbt.textContent = brandName;
+  if(fbx) fbx.textContent = footer.brandText || 'متخصصون في تنظيم الرحلات الدينية والسياحية بأفضل الخدمات وأعلى معايير الجودة.';
+  if(fbb) fbb.textContent = footer.bottomText || ('© '+brandName+' لتنظيم الرحلات — جميع الحقوق محفوظة');
+  renderFooterContact();
+  renderFooterSocial();
+  applyHeroLayout();
+  renderLatestTripsCategories();
+}
+const HERO_LAYOUT_DEFAULTS = {
+  icon: {top:19, left:50, scale:1},
+  title:{top:39, left:50, scale:1},
+  sub:  {top:63, left:50, scale:1},
+  ctas: {top:78, left:50, scale:1}
+};
+function applyHeroLayout(){
+  const c = window.SITE_CONFIG || {};
+  const heroEl = document.getElementById('heroSection');
+  if(!heroEl) return;
+  const legacyImg = c.heroBgImage || '';
+  const panelImgs = [c.heroBgImage1||legacyImg, c.heroBgImage2||legacyImg, c.heroBgImage3||legacyImg];
+  [1,2,3].forEach((n,i)=>{
+    const panel = document.getElementById('heroCollage'+n);
+    if(!panel) return;
+    panel.style.backgroundImage = panelImgs[i] ? "url('"+panelImgs[i]+"')" : '';
+  });
+  const layout = c.heroLayout || {};
+  Object.keys(HERO_LAYOUT_DEFAULTS).forEach(key=>{
+    const el = document.getElementById('heroEl'+key.charAt(0).toUpperCase()+key.slice(1));
+    if(!el) return;
+    const cfg = Object.assign({}, HERO_LAYOUT_DEFAULTS[key], layout[key]||{});
+    el.style.top = cfg.top+'%';
+    el.style.left = cfg.left+'%';
+    el.style.transform = 'translate(-50%,-50%) scale('+(cfg.scale||1)+')';
+    el.style.display = cfg.hidden ? 'none' : '';
+  });
+  const wrap = document.getElementById('heroCustomTextsWrap');
+  if(wrap){
+    const texts = Array.isArray(c.heroCustomTexts) ? c.heroCustomTexts : [];
+    wrap.innerHTML = texts.filter(t=>!t.hidden).map(t=>
+      `<div class="hero2-custom-text" style="top:${t.top}%;left:${t.left}%;transform:translate(-50%,-50%) scale(${t.scale||1})">${_escHtml(t.text||'')}</div>`
+    ).join('');
+  }
+}
+window.applyHeroLayout = applyHeroLayout;
+function scrollLtCategory(catIdx, dir){
+  const track = document.getElementById('ltTrack'+catIdx);
+  if(track) track.scrollBy({left: dir*260, behavior:'smooth'});
+}
+window.scrollLtCategory = scrollLtCategory;
+const DEFAULT_LATEST_TRIPS_CATEGORIES = [
+  {title:'المواقع التاريخية', items:[
+    {image:'', caption:'كربلاء'},
+    {image:'', caption:'النجف'},
+    {image:'', caption:'مشهد'}
+  ]},
+  {title:'رحلات الطبيعة', items:[
+    {image:'', caption:'رحلات الطبيعة'},
+    {image:'', caption:'رحلات الطبيعة'},
+    {image:'', caption:'رحلات الطبيعة'}
+  ]}
+];
+function renderLatestTripsCategories(){
+  const section = document.getElementById('latestTripsSection');
+  const wrap = document.getElementById('latestTripsCategories');
+  if(!section || !wrap) return;
+  const c = window.SITE_CONFIG || {};
+  const cats = Array.isArray(c.latestTripsCategories) ? c.latestTripsCategories : DEFAULT_LATEST_TRIPS_CATEGORIES;
+  const usable = cats.filter(cat => Array.isArray(cat.items) && cat.items.length);
+  if(!usable.length){ section.style.display = 'none'; return; }
+  section.style.display = '';
+  wrap.innerHTML = usable.map((cat,ci)=>{
+    const cards = cat.items.map(it=>
+      `<div class="lt-item">
+        <div class="lt-item-img" style="${it.image ? "background-image:url('"+it.image+"')" : ''}">${it.image?'':'🖼️'}</div>
+        <div class="lt-item-cap">${_escHtml(it.caption||'')}</div>
+      </div>`
+    ).join('');
+    return `<div class="lt-category">
+      <div class="lt-cat-head">
+        <div class="lt-cat-title">${_escHtml(cat.title||'')}</div>
+        <div class="lt-cat-nav">
+          <button type="button" onclick="scrollLtCategory(${ci},-1)" aria-label="السابق">‹</button>
+          <button type="button" onclick="scrollLtCategory(${ci},1)" aria-label="التالي">›</button>
+        </div>
+      </div>
+      <div class="lt-cat-track" id="ltTrack${ci}">${cards}</div>
+    </div>`;
+  }).join('');
+}
+window.renderLatestTripsCategories = renderLatestTripsCategories;
+function hideLndLoading(){
+  const el = document.getElementById('lndLoading');
+  if(el) el.classList.add('hide');
+}
+function enterBooking(){ goTrips(); }
+window.enterBooking = enterBooking;
+function openHowToVideo(){
+  const url = window._videoUrl;
+  if(url){ window.open(url,'_blank'); }
+  else{ showLndToast('🎥 فيديو الشرح غير متوفر حالياً — تابعنا قريباً'); }
+}
+window.openHowToVideo = openHowToVideo;
+function showLndToast(msg){
+  let el = document.getElementById('toastLnd');
+  el.textContent = msg;
+  el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#241a0a;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:13.5px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.3)';
+  setTimeout(()=>{ el.style.cssText='position:fixed;left:-9999px'; }, 2600);
+}
+/* ══════ تبديل وضع الحجز: رحلة / سكن فقط ══════ */
+function switchBookingMode(mode){
+  BOOKING_MODE = mode;
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.toggle('active', t.dataset.mode===mode));
+  selectedProgKey=null; selectedProg=null; selectedHotelKey=null; selectedHotel=null;
+  rooms=[]; roomIdCounter=0; hotelRooms=[]; hotelRoomCtr=0; hotelNights=1;
+  if(CUR_PAGE==='trips') renderTripsList();
+}
+window.switchBookingMode = switchBookingMode;
+function scrollToTop(instant){
+  const behavior = instant?'auto':'smooth';
+  const go=()=>{ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    const a=document.getElementById('pageTop'); if(a&&a.scrollIntoView)a.scrollIntoView({behavior,block:'start'});
+    window.scrollTo({top:0,left:0,behavior}); document.documentElement.scrollTop=0; document.body.scrollTop=0; };
+  go(); requestAnimationFrame(go); setTimeout(go,50); setTimeout(go,150); setTimeout(go,350);
+}
+function showStep(n){
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.toggle('active', p.dataset.step===String(n)));
+  document.querySelectorAll('.step-seg').forEach(seg=>{const i=parseInt(seg.dataset.seg); seg.classList.toggle('done',i<n); seg.classList.toggle('current',i===n);});
+  document.querySelectorAll('.step-label').forEach(l=>l.classList.toggle('active', parseInt(l.dataset.lab)===n));
+  document.getElementById('btnBack').style.visibility = n===1?'hidden':'visible';
+  document.getElementById('btnNext').style.display = n===TOTAL_STEPS?'none':'flex';
+  scrollToTop(n===TOTAL_STEPS);
+}
+function warnNav(msg){const w=document.getElementById('navWarning'); w.textContent=msg; w.classList.add('show'); setTimeout(()=>w.classList.remove('show'),2600);}
+function nextStep(){
+  if(currentStep===1){
+    if(BOOKING_MODE==='hotel'){
+      const anyHotelRoom = hotelRooms.length>0;
+      if(!anyHotelRoom){ warnNav('يرجى إضافة غرفة واحدة على الأقل'); return; }
+      syncFinalSummary();
+    }else{
+      const anyRoom = rooms.some(r=>r.rType>0);
+      const extra = parseInt(document.getElementById('exS').dataset.val||0);
+      const toEl = document.getElementById('toS');
+      const transportOnly = toEl ? parseInt(toEl.dataset.val||0) : 0;
+      if(!anyRoom && extra===0 && transportOnly===0){ warnNav('يرجى اختيار غرفة واحدة على الأقل أو إضافة كرسي أو مقعد نقل فقط'); return; }
+      syncFinalSummary();
+    }
+  }
+  if(currentStep<TOTAL_STEPS){ currentStep++; showStep(currentStep); }
+}
+function prevStep(){ if(currentStep>1){ currentStep--; showStep(currentStep); } }
+function syncFinalSummary(){
+  document.getElementById('finalTotalAmt').textContent = document.getElementById('totalAmt').textContent;
+  document.getElementById('finalBreakdown').innerHTML = document.getElementById('breakdown').innerHTML;
+}
+function selectProgram(key){
+  if(!window.PROGRAMS || !window.PROGRAMS[key]) return;
+  selectedProgKey = key; selectedProg = window.PROGRAMS[key];
+  document.getElementById('extraPriceVal').textContent = selectedProg.extraPrice;
+  const tripCtxBox = document.getElementById('tripContextBox'); if(tripCtxBox) tripCtxBox.style.display='';
+  const heroTitle = document.getElementById('heroTitleBase');
+  if(heroTitle) heroTitle.innerHTML = 'رحلة <span class="occ">'+selectedProg.label.replace('رحلة ','')+'</span>';
+  const heroSubEl = document.getElementById('heroSub');
+  if(heroSubEl){
+    if(selectedProg.hotelName){ heroSubEl.innerHTML = '🏨 السكن: '+_escHtml(selectedProg.hotelName); heroSubEl.style.display=''; }
+    else{ heroSubEl.innerHTML = ''; heroSubEl.style.display='none'; }
+  }
+  const featStripEl = document.getElementById('featureStripWizard');
+  if(featStripEl){
+    const feats = Array.isArray(selectedProg.features) ? selectedProg.features.filter(Boolean) : [];
+    if(feats.length){
+      featStripEl.innerHTML = feats.map(f=>'<div class="fi'+(f.trim().startsWith('⚠️')?' wide':'')+'">'+_escHtml(f)+'</div>').join('');
+      featStripEl.style.display='';
+    }else{
+      featStripEl.innerHTML=''; featStripEl.style.display='none';
+    }
+  }
+  rooms = []; roomIdCounter = 0; document.getElementById('roomsList').innerHTML = '';
+  const exEl = document.getElementById('exS'); exEl.dataset.val=0; exEl.textContent=0;
+  const toEl = document.getElementById('toS'); if(toEl){ toEl.dataset.val=0; toEl.textContent=0; }
+  document.getElementById('hotelStepWrap').style.display='none';
+  const hasAcc = selectedProg.hasAccommodation !== false;
+  document.getElementById('roomsSectionWrap').style.display = hasAcc?'block':'none';
+  document.getElementById('extraSeatsBox').style.display='block';
+  const w = window._wizardTextsCache||{};
+  const exTitleEl = document.getElementById('exSecTitle');
+  const exHintEl = document.getElementById('exSecHint');
+  const exPriceLine = document.getElementById('exPriceLine');
+  if(hasAcc){
+    exTitleEl.textContent = w.extraSeatsTitle || 'كراسي إضافية';
+    exHintEl.textContent = w.extraSeatsHint || 'لإضافة أشخاص زيادة ضمن نفس حجز الغرف (يتطلب حجز غرفة واحدة على الأقل أولاً). إذا ما تبي حجز غرفة أبداً، استخدم خيار "نقل فقط" أعلاه.';
+    exPriceLine.innerHTML = '💰 سعر الكرسي الإضافي: <strong id="extraPriceVal" style="color:var(--ink)">'+selectedProg.extraPrice+'</strong> ريال للشخص';
+  }else{
+    exTitleEl.textContent = '🎟️ عدد المقاعد';
+    exHintEl.textContent = 'هذه الرحلة بدون سكن — حدد عدد المقاعد المطلوبة فقط';
+    exPriceLine.innerHTML = '💰 سعر المقعد: <strong id="extraPriceVal" style="color:var(--ink)">'+selectedProg.extraPrice+'</strong> ريال للشخص';
+  }
+  const transportBox = document.getElementById('transportOnlyBox');
+  if(transportBox){
+    const showTransport = hasAcc && selectedProg.transportPrice>0;
+    transportBox.style.display = showTransport?'block':'none';
+    if(showTransport) document.getElementById('transportPriceVal').textContent = selectedProg.transportPrice;
+  }
+  if(hasAcc){ addRoom(); } else { recalcAndRenderVisitors(); }
+  currentStep=1; showStep(1);
+}
+function addRoom(){
+  if(!selectedProgKey) return;
+  const id = ++roomIdCounter;
+  rooms.push({id, rType:0});
+  renderRoomBlock(id);
+  recalcAndRenderVisitors();
+}
+function removeRoom(id){
+  rooms = rooms.filter(r=>r.id!==id);
+  const el = document.getElementById('room-block-'+id); if(el) el.remove();
+  renumberRooms();
+  recalcAndRenderVisitors();
+}
+function renderRoomBlock(id){
+  const idx = rooms.findIndex(r=>r.id===id), roomNum = idx+1;
+  const div = document.createElement('div'); div.className='room-block'; div.id='room-block-'+id;
+  const roomTypeKeys = Object.keys(selectedProg.prices).map(Number).sort((a,b)=>b-a);
+  const opts = roomTypeKeys.map(n=>`<option value="${n}">${ROOM_LABELS[n]} (${selectedProg.prices[n]} ريال للفرد)</option>`).join('');
+  div.innerHTML = `<div class="room-block-header">
+      <div class="room-block-title"><div class="room-number-badge">${roomNum}</div> 🏨 غرفة ${roomNum}</div>
+      ${rooms.length>1?`<button type="button" class="remove-room-btn" onclick="removeRoom(${id})">✕ حذف</button>`:''}
+    </div>
+    <label>نوع الغرفة:</label>
+    <select id="rType-${id}" onchange="onRoomTypeChange(${id})">
+      <option value="0">-- اختر نوع الغرفة --</option>${opts}
+    </select>
+    <div id="roomPriceTag-${id}" style="display:none" class="room-price-tag">
+      <span class="rpt-label">سعر الغرفة</span><span class="rpt-amount"><span id="roomPriceAmt-${id}">0</span> ريال</span>
+    </div>`;
+  document.getElementById('roomsList').appendChild(div);
+  renumberRooms();
+}
+function renumberRooms(){
+  rooms.forEach((r,idx)=>{
+    const badge = document.querySelector(`#room-block-${r.id} .room-number-badge`);
+    const title = document.querySelector(`#room-block-${r.id} .room-block-title`);
+    if(badge) badge.textContent = idx+1;
+    if(title){ const tn=Array.from(title.childNodes).find(n=>n.nodeType===3); if(tn) tn.textContent=` غرفة ${idx+1}`; }
+    let btn = document.querySelector(`#room-block-${r.id} .remove-room-btn`);
+    if(rooms.length>1 && !btn){
+      const header = document.querySelector(`#room-block-${r.id} .room-block-header`);
+      btn = document.createElement('button'); btn.type='button'; btn.className='remove-room-btn'; btn.textContent='✕ حذف';
+      btn.onclick=()=>removeRoom(r.id); header.appendChild(btn);
+    } else if(btn) btn.style.display = rooms.length>1?'flex':'none';
+  });
+}
+function onRoomTypeChange(id){
+  const rType = parseInt(document.getElementById('rType-'+id).value);
+  const room = rooms.find(r=>r.id===id); if(room) room.rType = rType;
+  const tag = document.getElementById('roomPriceTag-'+id);
+  if(rType>0){ document.getElementById('roomPriceAmt-'+id).textContent = (selectedProg.prices[rType]*rType).toLocaleString(); tag.style.display='flex'; }
+  else tag.style.display='none';
+  recalcAndRenderVisitors();
+}
+function changeExtra(d){
+  const hasAcc = selectedProg && selectedProg.hasAccommodation !== false;
+  if(hasAcc && d>0){
+    const activeRoomsCount = rooms.filter(r=>r.rType>0).length;
+    if(activeRoomsCount===0){ warnNav('لازم تحجز غرفة واحدة على الأقل قبل إضافة كرسي إضافي'); return; }
+  }
+  const el = document.getElementById('exS');
+  let v = parseInt(el.dataset.val||0)+d; if(v<0)v=0; if(v>10)v=10;
+  el.dataset.val=v; el.textContent=v;
+  recalcAndRenderVisitors();
+}
+function changeTransportOnly(d){
+  const el = document.getElementById('toS');
+  let v = parseInt(el.dataset.val||0)+d; if(v<0)v=0; if(v>10)v=10;
+  el.dataset.val=v; el.textContent=v;
+  recalcAndRenderVisitors();
+}
+window.changeTransportOnly = changeTransportOnly;
+function toggleVisitorCard(btn){ btn.parentElement.classList.toggle('open'); }
+window.toggleVisitorCard = toggleVisitorCard;
+/* ══════ تدقيق بيانات المسافر/النزيل ══════ */
+function _isValidFullName(name){
+  const parts = (name||'').trim().split(/\s+/).filter(Boolean);
+  return parts.length >= 3;
+}
+function _isValidIdNumber(id){
+  return /^\d{10}$/.test((id||'').trim());
+}
+function _isValidDobParts(d,m,y){
+  d = parseInt(d,10); m = parseInt(m,10); y = parseInt(y,10);
+  if(!d || !m || !y || isNaN(d) || isNaN(m) || isNaN(y)) return false;
+  if(y < 1900 || y > 2100) return false;
+  if(m < 1 || m > 12) return false;
+  const dt = new Date(y, m-1, d);
+  if(dt.getFullYear()!==y || dt.getMonth()!==m-1 || dt.getDate()!==d) return false;
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(dt > today) return false;
+  return true;
+}
+function _visitorFieldError(name,id,d,m,y,nat){
+  if(!_isValidFullName(name)) return 'يرجى كتابة الاسم الثلاثي كاملاً (3 كلمات على الأقل)';
+  if(!_isValidIdNumber(id)) return 'رقم الهوية / الإقامة يجب أن يتكون من 10 أرقام بالضبط';
+  if(!_isValidDobParts(d,m,y)) return 'يرجى إدخال تاريخ ميلاد صحيح وحقيقي';
+  if(!(nat||'').trim()) return 'يرجى إدخال الجنسية';
+  return null;
+}
+function _visitorFieldErrorHotel(name,id,nat){
+  if(!_isValidFullName(name)) return 'يرجى كتابة الاسم الثلاثي كاملاً (3 كلمات على الأقل)';
+  if(!_isValidIdNumber(id)) return 'رقم الهوية / الإقامة يجب أن يتكون من 10 أرقام بالضبط';
+  if(!(nat||'').trim()) return 'يرجى إدخال الجنسية';
+  return null;
+}
+function _isValidSaudiPhone(phone){
+  return /^05\d{8}$/.test((phone||'').trim());
+}
+function _collectVisitorErrors(name,id,d,m,y,nat){
+  const errs = [];
+  if(!_isValidFullName(name)) errs.push({field:'name', msg:'الاسم الثلاثي: لازم تكتب 3 كلمات على الأقل'});
+  if(!_isValidIdNumber(id)) errs.push({field:'id', msg:'رقم الهوية/الإقامة: لازم يكون 10 أرقام بالضبط'});
+  if(!_isValidDobParts(d,m,y)) errs.push({field:'dob', msg:'تاريخ الميلاد: غير مكتمل أو غير صحيح'});
+  if(!(nat||'').trim()) errs.push({field:'nat', msg:'الجنسية: هذا الحقل ناقص'});
+  return errs;
+}
+function _collectVisitorErrorsHotel(name,id,nat){
+  const errs = [];
+  if(!_isValidFullName(name)) errs.push({field:'name', msg:'الاسم الثلاثي: لازم تكتب 3 كلمات على الأقل'});
+  if(!_isValidIdNumber(id)) errs.push({field:'id', msg:'رقم الهوية/الإقامة: لازم يكون 10 أرقام بالضبط'});
+  if(!(nat||'').trim()) errs.push({field:'nat', msg:'الجنسية: هذا الحقل ناقص'});
+  return errs;
+}
+const _FIELD_SELECTORS = { name:'.vn', id:'.vi', dob:'.vDobD,.vDobM,.vDobY', nat:'.vNat' };
+function _clearCardErrors(card){
+  if(!card) return;
+  card.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));
+  const errBox = card.querySelector('.vc-err');
+  if(errBox){ errBox.classList.remove('show'); errBox.innerHTML=''; }
+}
+function _applyCardErrors(card, errs){
+  if(!card || !errs || !errs.length) return;
+  errs.forEach(e=>{
+    const sel = _FIELD_SELECTORS[e.field];
+    if(sel) card.querySelectorAll(sel).forEach(inp=>inp.classList.add('field-error'));
+  });
+  const errBox = card.querySelector('.vc-err');
+  if(errBox){
+    errBox.innerHTML = '⚠️ بيانات ناقصة أو غير صحيحة:<br>' + errs.map(e=>'• '+e.msg).join('<br>');
+    errBox.classList.add('show');
+  }
+}
+function _clearFieldErrorOnInput(el){
+  el.classList.remove('field-error');
+  const card = el.closest('.vc-body');
+  if(card){ const errBox = card.querySelector('.vc-err'); if(errBox && !card.querySelector('.field-error')) { errBox.classList.remove('show'); errBox.innerHTML=''; } }
+}
+document.addEventListener('input', function(e){
+  if(e.target && e.target.classList && (e.target.classList.contains('vn')||e.target.classList.contains('vi')||e.target.classList.contains('vDobD')||e.target.classList.contains('vDobM')||e.target.classList.contains('vDobY')||e.target.classList.contains('vNat'))){
+    _clearFieldErrorOnInput(e.target);
+  }
+  if(e.target && e.target.id==='uPhone'){
+    e.target.classList.remove('field-error');
+    const pe=document.getElementById('phoneErr'); if(pe){ pe.classList.remove('show'); pe.textContent=''; }
+  }
+});
+function recalcMealTotal(){
+  if(!selectedProg) return;
+  const mealOn = selectedProg.mealType==='ondemand';
+  const mealPerPerson = mealOn ? ((selectedProg.mealPricePerDay||0)*(selectedProg.tripDays||1)) : 0;
+  let mealCount=0;
+  if(mealOn){ document.querySelectorAll('#vFields .vMeal').forEach(c=>{ if(c.checked) mealCount++; }); }
+  const mealTotal = mealCount*mealPerPerson;
+  const baseTotal = window._bookingBaseTotal||0;
+  const baseBreakdown = window._bookingBaseBreakdown||'';
+  const grandTotal = baseTotal+mealTotal;
+  let breakdown = baseBreakdown;
+  if(mealCount>0) breakdown += `<div class="pb-item">وجبات غداء (${mealCount} × ${mealPerPerson}): ${mealTotal} ريال</div>`;
+  const hasBooking = baseTotal>0;
+  if(hasBooking){ document.getElementById('totalAmt').textContent = grandTotal.toLocaleString(); document.getElementById('breakdown').innerHTML = breakdown; }
+  syncFinalSummary();
+}
+window.recalcMealTotal = recalcMealTotal;
+function recalcAndRenderVisitors(){
+  if(!selectedProgKey) return;
+  rooms.forEach(r=>{ const sel=document.getElementById('rType-'+r.id); if(sel) r.rType=parseInt(sel.value)||0; });
+  const hasAccChk = selectedProg.hasAccommodation !== false;
+  const mealOn = selectedProg.mealType==='ondemand';
+  const mealPerPerson = mealOn ? ((selectedProg.mealPricePerDay||0)*(selectedProg.tripDays||1)) : 0;
+  const mealChkHTML = mealOn ? `<label class="meal-chk-row" style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:var(--ink)"><input type="checkbox" class="vMeal" onchange="recalcMealTotal()"> إضافة وجبة غداء لهذا الشخص (+${mealPerPerson} ريال)</label>` : '';
+  let extra = parseInt(document.getElementById('exS').dataset.val||0);
+  if(hasAccChk && extra>0 && rooms.filter(r=>r.rType>0).length===0){
+    extra = 0;
+    const exEl = document.getElementById('exS'); exEl.dataset.val=0; exEl.textContent=0;
+  }
+  const toEl = document.getElementById('toS');
+  const transportOnly = toEl ? parseInt(toEl.dataset.val||0) : 0;
+  let roomsTotal=0, paidSeats=0, breakdown='';
+  rooms.forEach((r,idx)=>{
+    if(r.rType>0){ const cost=selectedProg.prices[r.rType]*r.rType; roomsTotal+=cost; paidSeats+=r.rType;
+      breakdown += `<div class="pb-item">غرفة ${idx+1} (${ROOM_LABELS[r.rType]}): ${cost} ريال</div>`; }
+  });
+  paidSeats += extra;
+  const extraTotal = extra*selectedProg.extraPrice;
+  if(extra>0) breakdown += `<div class="pb-item">${hasAccChk?'كراسي إضافية':'مقاعد'} (${extra}): ${extraTotal} ريال</div>`;
+  const transportTotal = transportOnly*(selectedProg.transportPrice||0);
+  if(transportOnly>0) breakdown += `<div class="pb-item">نقل فقط (${transportOnly}): ${transportTotal} ريال</div>`;
+  const grandTotal = roomsTotal + extraTotal + transportTotal;
+  const hasBooking = roomsTotal>0 || extraTotal>0 || transportTotal>0;
+  window._bookingBaseTotal = grandTotal;
+  window._bookingBaseBreakdown = breakdown;
+  document.getElementById('priceBox').style.display = hasBooking?'block':'none';
+  const vf = document.getElementById('vFields'); vf.innerHTML='';
+  let personIndex=1;
+  rooms.forEach((r,idx)=>{
+    if(r.rType<=0) return;
+    for(let p=1;p<=r.rType;p++){
+      const roomLabel = `غرفة ${idx+1} · ${ROOM_LABELS[r.rType]}`;
+      vf.innerHTML += `<div class="visitor-card">
+        <button type="button" class="vc-head" onclick="toggleVisitorCard(this)">
+          <span class="vc-head-title">👤 المسافر ${personIndex} <span class="vc-badge">مقعد كامل</span> <span class="vc-head-sub">${roomLabel}</span></span>
+          <span class="vc-chevron">⌄</span>
+        </button>
+        <div class="vc-body">
+          <div class="vc-err"></div>
+          <label>الاسم الثلاثي: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vn" placeholder="الاسم الثلاثي كاملاً" data-type="مقعد كامل" data-room="${idx+1}">
+          <label>رقم الهوية / الإقامة: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vi" placeholder="رقم الهوية (10 أرقام)" maxlength="10" inputmode="numeric">
+          <label>تاريخ الميلاد (ميلادي): <span style="color:var(--bad,#c0392b)">*</span></label>
+          <div class="dob-row">
+            <input type="number" class="vDobD" placeholder="يوم" min="1" max="31" inputmode="numeric">
+            <input type="number" class="vDobM" placeholder="شهر" min="1" max="12" inputmode="numeric">
+            <input type="number" class="vDobY" placeholder="سنة" min="1900" max="2100" inputmode="numeric">
+          </div>
+          <label>الجنسية: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vNat" placeholder="مثال: سعودي">
+          <label>موقع المقعد في الباص:</label>
+          <select class="vPos">
+            <option value="أمام (رجال)">أمام — مع الرجال</option>
+            <option value="خلف (نساء)">خلف — مع النساء</option>
+          </select>
+          ${mealChkHTML}
+        </div>
+      </div>`;
+      personIndex++;
+    }
+  });
+  for(let e=1;e<=extra;e++){
+    const extraLabel = hasAccChk ? 'كرسي إضافي' : 'مقعد';
+    vf.innerHTML += `<div class="visitor-card extra-seat">
+      <button type="button" class="vc-head" onclick="toggleVisitorCard(this)">
+        <span class="vc-head-title">👤 ${extraLabel} ${e} <span class="vc-badge extra">${extraLabel}</span></span>
+        <span class="vc-chevron">⌄</span>
+      </button>
+      <div class="vc-body">
+        <div class="vc-err"></div>
+        <label>الاسم الثلاثي: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vn" placeholder="الاسم الثلاثي كاملاً" data-type="${extraLabel}" data-room="—">
+        <label>رقم الهوية / الإقامة: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vi" placeholder="رقم الهوية (10 أرقام)" maxlength="10" inputmode="numeric">
+        <label>تاريخ الميلاد (ميلادي): <span style="color:var(--bad,#c0392b)">*</span></label>
+        <div class="dob-row">
+          <input type="number" class="vDobD" placeholder="يوم" min="1" max="31" inputmode="numeric">
+          <input type="number" class="vDobM" placeholder="شهر" min="1" max="12" inputmode="numeric">
+          <input type="number" class="vDobY" placeholder="سنة" min="1900" max="2100" inputmode="numeric">
+        </div>
+        <label>الجنسية: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vNat" placeholder="مثال: سعودي">
+        <label>موقع المقعد في الباص:</label>
+        <select class="vPos"><option value="أمام (رجال)">أمام — مع الرجال</option><option value="خلف (نساء)">خلف — مع النساء</option></select>
+        ${mealChkHTML}
+      </div>
+    </div>`;
+  }
+  for(let t=1;t<=transportOnly;t++){
+    vf.innerHTML += `<div class="visitor-card extra-seat">
+      <button type="button" class="vc-head" onclick="toggleVisitorCard(this)">
+        <span class="vc-head-title">👤 نقل فقط ${t} <span class="vc-badge extra">نقل فقط</span></span>
+        <span class="vc-chevron">⌄</span>
+      </button>
+      <div class="vc-body">
+        <div class="vc-err"></div>
+        <label>الاسم الثلاثي: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vn" placeholder="الاسم الثلاثي كاملاً" data-type="نقل فقط" data-room="—">
+        <label>رقم الهوية / الإقامة: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vi" placeholder="رقم الهوية (10 أرقام)" maxlength="10" inputmode="numeric">
+        <label>تاريخ الميلاد (ميلادي): <span style="color:var(--bad,#c0392b)">*</span></label>
+        <div class="dob-row">
+          <input type="number" class="vDobD" placeholder="يوم" min="1" max="31" inputmode="numeric">
+          <input type="number" class="vDobM" placeholder="شهر" min="1" max="12" inputmode="numeric">
+          <input type="number" class="vDobY" placeholder="سنة" min="1900" max="2100" inputmode="numeric">
+        </div>
+        <label>الجنسية: <span style="color:var(--bad,#c0392b)">*</span></label><input type="text" class="vNat" placeholder="مثال: سعودي">
+        <label>موقع المقعد في الباص:</label>
+        <select class="vPos"><option value="أمام (رجال)">أمام — مع الرجال</option><option value="خلف (نساء)">خلف — مع النساء</option></select>
+        ${mealChkHTML}
+      </div>
+    </div>`;
+  }
+  const first = vf.querySelector('.visitor-card'); if(first) first.classList.add('open');
+  document.getElementById('visitorsSection').style.display = hasBooking?'block':'none';
+  recalcMealTotal();
+}
+/* ══════ منطق خطوة الفنادق (سكن فقط) ══════ */
+function selectHotel(key){
+  if(!window.HOTELS || !window.HOTELS[key]) return;
+  selectedHotelKey = key; selectedHotel = window.HOTELS[key];
+  hotelRooms=[]; hotelRoomCtr=0; hotelNights=1;
+  document.getElementById('nightsVal').dataset.val=1; document.getElementById('nightsVal').textContent=1;
+  const tripCtxBox = document.getElementById('tripContextBox'); if(tripCtxBox) tripCtxBox.style.display='none';
+  document.getElementById('roomsSectionWrap').style.display='none';
+  document.getElementById('extraSeatsBox').style.display='none';
+  const toBox = document.getElementById('transportOnlyBox'); if(toBox) toBox.style.display='none';
+  document.getElementById('hotelStepWrap').style.display='block';
+  document.getElementById('hotelSecHint').textContent = '🏨 '+selectedHotel.label+' — '+selectedHotel.pricePerNight+' ريال لليلة للغرفة الواحدة';
+  document.getElementById('hotelRoomsList').innerHTML = '';
+  addHotelRoom();
+  currentStep=1; showStep(1);
+}
+window.selectHotel = selectHotel;
+function changeNights(d){
+  const el = document.getElementById('nightsVal');
+  let v = parseInt(el.dataset.val||1)+d; if(v<1) v=1; if(v>30) v=30;
+  el.dataset.val=v; el.textContent=v; hotelNights=v;
+  recalcHotel();
+}
+window.changeNights = changeNights;
+function addHotelRoom(){
+  if(!selectedHotelKey) return;
+  const id = ++hotelRoomCtr;
+  hotelRooms.push({id, occupants:2});
+  renderHotelRoomBlock(id);
+  recalcHotel();
+}
+window.addHotelRoom = addHotelRoom;
+function removeHotelRoom(id){
+  hotelRooms = hotelRooms.filter(r=>r.id!==id);
+  const el = document.getElementById('hroom-block-'+id); if(el) el.remove();
+  renumberHotelRooms();
+  recalcHotel();
+}
+window.removeHotelRoom = removeHotelRoom;
+function renderHotelRoomBlock(id){
+  const idx = hotelRooms.findIndex(r=>r.id===id), roomNum = idx+1;
+  const div = document.createElement('div'); div.className='room-block'; div.id='hroom-block-'+id;
+  div.innerHTML = `<div class="room-block-header">
+      <div class="room-block-title"><div class="room-number-badge">${roomNum}</div> 🏨 غرفة ${roomNum}</div>
+      ${hotelRooms.length>1?`<button type="button" class="remove-room-btn" onclick="removeHotelRoom(${id})">✕ حذف</button>`:''}
+    </div>
+    <label>عدد الأشخاص في الغرفة:</label>
+    <div class="counter-row" style="margin-bottom:12px">
+      <button type="button" class="counter-btn minus" onclick="changeHotelOccupants(${id},-1)">−</button>
+      <span id="hocc-${id}" data-val="2" class="counter-val">2</span>
+      <button type="button" class="counter-btn plus" onclick="changeHotelOccupants(${id},1)">+</button>
+    </div>
+    <div class="room-price-tag">
+      <span class="rpt-label">سعر الغرفة (${hotelNights} ليلة)</span><span class="rpt-amount"><span id="hroomPriceAmt-${id}">0</span> ريال</span>
+    </div>`;
+  document.getElementById('hotelRoomsList').appendChild(div);
+  renumberHotelRooms();
+}
+function renumberHotelRooms(){
+  hotelRooms.forEach((r,idx)=>{
+    const badge = document.querySelector(`#hroom-block-${r.id} .room-number-badge`);
+    const title = document.querySelector(`#hroom-block-${r.id} .room-block-title`);
+    if(badge) badge.textContent = idx+1;
+    if(title){ const tn=Array.from(title.childNodes).find(n=>n.nodeType===3); if(tn) tn.textContent=` غرفة ${idx+1}`; }
+    let btn = document.querySelector(`#hroom-block-${r.id} .remove-room-btn`);
+    if(hotelRooms.length>1 && !btn){
+      const header = document.querySelector(`#hroom-block-${r.id} .room-block-header`);
+      btn = document.createElement('button'); btn.type='button'; btn.className='remove-room-btn'; btn.textContent='✕ حذف';
+      btn.onclick=()=>removeHotelRoom(r.id); header.appendChild(btn);
+    } else if(btn) btn.style.display = hotelRooms.length>1?'flex':'none';
+  });
+}
+function changeHotelOccupants(id,d){
+  const r = hotelRooms.find(x=>x.id===id); if(!r) return;
+  let v=(r.occupants||2)+d; if(v<1)v=1; if(v>6)v=6;
+  r.occupants=v;
+  const el=document.getElementById('hocc-'+id); if(el){ el.dataset.val=v; el.textContent=v; }
+  recalcHotel();
+}
+window.changeHotelOccupants = changeHotelOccupants;
+function recalcHotel(){
+  if(!selectedHotelKey) return;
+  let total=0, breakdown='';
+  hotelRooms.forEach((r,idx)=>{
+    const cost = selectedHotel.pricePerNight*hotelNights;
+    total += cost;
+    const amtEl=document.getElementById('hroomPriceAmt-'+r.id); if(amtEl) amtEl.textContent=cost.toLocaleString();
+    const tagLbl=document.querySelector(`#hroom-block-${r.id} .rpt-label`); if(tagLbl) tagLbl.textContent=`سعر الغرفة (${hotelNights} ليلة)`;
+    breakdown += `<div class="pb-item">غرفة ${idx+1} (${hotelNights} ليلة): ${cost} ريال</div>`;
+  });
+  const hasBooking = total>0;
+  document.getElementById('priceBox').style.display = hasBooking?'block':'none';
+  if(hasBooking){ document.getElementById('totalAmt').textContent = total.toLocaleString(); document.getElementById('breakdown').innerHTML = breakdown; }
+  syncFinalSummary();
+  const vf = document.getElementById('vFields'); vf.innerHTML='';
+  let personIndex=1;
+  hotelRooms.forEach((r,idx)=>{
+    const cap = r.occupants||2;
+    for(let p=1;p<=cap;p++){
+      const roomLabel = `غرفة ${idx+1} · ${selectedHotel.label}`;
+      vf.innerHTML += `<div class="visitor-card">
+        <button type="button" class="vc-head" onclick="toggleVisitorCard(this)">
+          <span class="vc-head-title">👤 نزيل ${personIndex} <span class="vc-badge">نزيل</span> <span class="vc-head-sub">${roomLabel}</span></span>
+          <span class="vc-chevron">⌄</span>
+        </button>
+        <div class="vc-body">
+          <div class="vc-err"></div>
+          <label>الاسم الثلاثي: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vn" placeholder="الاسم الثلاثي كاملاً" data-type="نزيل" data-room="${idx+1}">
+          <label>رقم الهوية / الإقامة: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vi" placeholder="رقم الهوية (10 أرقام)" maxlength="10" inputmode="numeric">
+          <label>الجنسية: <span style="color:var(--bad,#c0392b)">*</span></label>
+          <input type="text" class="vNat" placeholder="مثال: سعودي">
+        </div>
+      </div>`;
+      personIndex++;
+    }
+  });
+  const first = vf.querySelector('.visitor-card'); if(first) first.classList.add('open');
+  document.getElementById('visitorsSection').style.display = hasBooking?'block':'none';
+}
+function handleSubmit(linkEl){
+  return BOOKING_MODE==='hotel' ? prepareAndSendHotel(linkEl) : prepareAndSend(linkEl);
+}
+window.handleSubmit = handleSubmit;
+async function prepareAndSendHotel(linkEl){
+  if(!selectedHotelKey){ alert('يرجى اختيار الفندق'); return false; }
+  const phone = document.getElementById('uPhone').value.trim();
+  if(hotelRooms.length===0){ alert('يرجى إضافة غرفة واحدة على الأقل'); return false; }
+  const names = Array.from(document.querySelectorAll('.vn'));
+  const ids=Array.from(document.querySelectorAll('.vi')), nats=Array.from(document.querySelectorAll('.vNat'));
+  document.querySelectorAll('.visitor-card .vc-body').forEach(_clearCardErrors);
+  for(let i=0;i<names.length;i++){
+    const errs = _collectVisitorErrorsHotel(names[i].value, ids[i].value, nats[i].value);
+    if(errs.length){
+      const card = names[i].closest('.vc-body');
+      _applyCardErrors(card, errs);
+      document.querySelectorAll('.visitor-card').forEach(c=>c.classList.remove('open'));
+      const outerCard = names[i].closest('.visitor-card');
+      if(outerCard){ outerCard.classList.add('open'); outerCard.scrollIntoView({behavior:'smooth',block:'center'}); }
+      showLndToast('⚠️ لديك بيانات خطأ ولن يتم رفع الحجز إلا بعد تصحيح البيانات');
+      return false;
+    }
+  }
+  const phoneErrEl = document.getElementById('phoneErr');
+  document.getElementById('uPhone').classList.remove('field-error'); if(phoneErrEl){ phoneErrEl.classList.remove('show'); phoneErrEl.textContent=''; }
+  if(!phone || !_isValidSaudiPhone(phone)){
+    document.getElementById('uPhone').classList.add('field-error');
+    if(phoneErrEl){ phoneErrEl.textContent = 'رقم الجوال ناقص أو غير صحيح — لازم يبدأ بـ 05 ويكون 10 أرقام'; phoneErrEl.classList.add('show'); }
+    document.getElementById('uPhone').scrollIntoView({behavior:'smooth',block:'center'});
+    showLndToast('⚠️ لديك بيانات خطأ ولن يتم رفع الحجز إلا بعد تصحيح البيانات');
+    return false;
+  }
+  let grandTotal=0;
+  hotelRooms.forEach(r=>{ grandTotal += selectedHotel.pricePerNight*hotelNights; });
+  const visitors = names.map((n,i)=>({ name:n.value.trim(), id:ids[i].value.trim(), nat:nats[i].value.trim(), room:n.getAttribute('data-room'), type:'نزيل' }));
+  if(typeof window.saveBookingToFirebase==='function'){
+    window.saveBookingToFirebase({
+      phone, bookingCategory:'hotel', hotelKey:selectedHotelKey, hotelLabel:selectedHotel.label,
+      nights:hotelNights, hotelRooms:hotelRooms.map((r,i)=>({roomNum:i+1, occupants:r.occupants, price:selectedHotel.pricePerNight*hotelNights})),
+      total: grandTotal, requestType:'full', visitors
+    });
+  }
+  if(DISCORD_WEBHOOK){
+    const roomsSummary = hotelRooms.map((r,i)=>`غرفة ${i+1}: ${r.occupants} أشخاص (${selectedHotel.pricePerNight*hotelNights} ريال)`).join('\n');
+    const discordDetails = visitors.map(v=>`👤 **${v.name}** (${v.room!=='—'?'غرفة '+v.room:'—'})\n🆔 ${v.id}\n🌍 ${v.nat}`).join('\n\n');
+    fetch(DISCORD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({embeds:[{
+      title:'حجز سكن فقط — قافلة نور الكرار', color:1601894,
+      fields:[
+        {name:'الجوال',value:phone||'—',inline:true},
+        {name:'الفندق',value:selectedHotel.label,inline:true},
+        {name:'عدد الليالي',value:String(hotelNights),inline:true},
+        {name:'تفاصيل الغرف',value:roomsSummary||'—'},
+        {name:'الاجمالي',value:grandTotal+' ريال',inline:true},
+        {name:'النزلاء',value:discordDetails}
+      ], footer:{text:'قافلة نور الكرار'}, timestamp:new Date()
+    }]})}).catch(()=>{});
+  }
+  const roomsWa = hotelRooms.map((r,i)=>`%0Aغرفة ${i+1}: ${r.occupants} أشخاص`).join('');
+  const waDetails = visitors.map(v=>
+    '%0A----%0A*الاسم:* '+encodeURIComponent(v.name)+
+    '%0A*الهوية:* '+encodeURIComponent(v.id)+
+    '%0A*الجنسية:* '+encodeURIComponent(v.nat)+
+    (v.room!=='—' ? '%0A*الغرفة:* '+encodeURIComponent('غرفة '+v.room) : '')
+  ).join('');
+  const waMsg = '*حجز سكن فقط — مكتب نور الكرار لتنظيم الرحلات*%0A%0A'+
+    '*الجوال:* '+(phone||'—')+
+    '%0A*الفندق:* '+encodeURIComponent(selectedHotel.label)+
+    '%0A*عدد الليالي:* '+hotelNights+
+    '%0A*عدد الغرف:* '+hotelRooms.length+
+    '%0A*الغرف:*'+roomsWa+
+    '%0A*الاجمالي:* '+grandTotal+' ريال'+
+    '%0A%0A*بيانات النزلاء:*'+waDetails;
+  const waUrl = 'https://wa.me/'+MY_PHONE+'?text='+waMsg;
+  window.open(waUrl, '_blank');
+  return true;
+}
+async function prepareAndSend(linkEl){
+  if(!selectedProgKey){ alert('يرجى اختيار البرنامج'); return false; }
+  const extra = parseInt(document.getElementById('exS').dataset.val||0);
+  const toEl = document.getElementById('toS');
+  const transportOnly = toEl ? parseInt(toEl.dataset.val||0) : 0;
+  const phone = document.getElementById('uPhone').value.trim();
+  rooms.forEach(r=>{ const sel=document.getElementById('rType-'+r.id); if(sel) r.rType=parseInt(sel.value)||0; });
+  const activeRooms = rooms.filter(r=>r.rType>0);
+  if(activeRooms.length===0 && extra===0 && transportOnly===0){ alert('يرجى اختيار نوع الغرفة أو إضافة كرسي أو مقعد نقل فقط على الأقل'); return false; }
+  const hasAccFinal = selectedProg.hasAccommodation !== false;
+  if(hasAccFinal && extra>0 && activeRooms.length===0){ alert('لازم تحجز غرفة واحدة على الأقل قبل إضافة كرسي إضافي'); return false; }
+  const names = Array.from(document.querySelectorAll('.vn'));
+  const ids=Array.from(document.querySelectorAll('.vi'));
+  const dobDs=Array.from(document.querySelectorAll('.vDobD'));
+  const dobMs=Array.from(document.querySelectorAll('.vDobM'));
+  const dobYs=Array.from(document.querySelectorAll('.vDobY'));
+  const nats=Array.from(document.querySelectorAll('.vNat')), pos=Array.from(document.querySelectorAll('.vPos'));
+  document.querySelectorAll('.visitor-card .vc-body').forEach(_clearCardErrors);
+  for(let i=0;i<names.length;i++){
+    const errs = _collectVisitorErrors(names[i].value, ids[i].value, dobDs[i].value, dobMs[i].value, dobYs[i].value, nats[i].value);
+    if(errs.length){
+      const card = names[i].closest('.vc-body');
+      _applyCardErrors(card, errs);
+      document.querySelectorAll('.visitor-card').forEach(c=>c.classList.remove('open'));
+      const outerCard = names[i].closest('.visitor-card');
+      if(outerCard){ outerCard.classList.add('open'); outerCard.scrollIntoView({behavior:'smooth',block:'center'}); }
+      showLndToast('⚠️ لديك بيانات خطأ ولن يتم رفع الحجز إلا بعد تصحيح البيانات');
+      return false;
+    }
+  }
+  const phoneErrEl = document.getElementById('phoneErr');
+  document.getElementById('uPhone').classList.remove('field-error'); if(phoneErrEl){ phoneErrEl.classList.remove('show'); phoneErrEl.textContent=''; }
+  if(!phone || !_isValidSaudiPhone(phone)){
+    document.getElementById('uPhone').classList.add('field-error');
+    if(phoneErrEl){ phoneErrEl.textContent = 'رقم الجوال ناقص أو غير صحيح — لازم يبدأ بـ 05 ويكون 10 أرقام'; phoneErrEl.classList.add('show'); }
+    document.getElementById('uPhone').scrollIntoView({behavior:'smooth',block:'center'});
+    showLndToast('⚠️ لديك بيانات خطأ ولن يتم رفع الحجز إلا بعد تصحيح البيانات');
+    return false;
+  }
+  let roomsTotal=0, paidSeats=0;
+  activeRooms.forEach(r=>{ roomsTotal += selectedProg.prices[r.rType]*r.rType; paidSeats += r.rType; });
+  paidSeats += extra + transportOnly;
+  const extraTotal = extra*selectedProg.extraPrice;
+  const transportTotal = transportOnly*(selectedProg.transportPrice||0);
+  const mealOn = selectedProg.mealType==='ondemand';
+  const mealPerPerson = mealOn ? ((selectedProg.mealPricePerDay||0)*(selectedProg.tripDays||1)) : 0;
+  const meals = Array.from(document.querySelectorAll('.vMeal'));
+  const mealCount = meals.filter(m=>m.checked).length;
+  const mealTotal = mealCount*mealPerPerson;
+  const grandTotal = roomsTotal+extraTotal+transportTotal+mealTotal;
+  const tripLabel = selectedProg.tripLabel;
+  const visitors = names.map((n,i)=>{
+    const d=dobDs[i].value.trim(), m=dobMs[i].value.trim(), y=dobYs[i].value.trim();
+    const dob = d.padStart(2,'0')+'/'+m.padStart(2,'0')+'/'+y;
+    return { name:n.value.trim(), id:ids[i].value.trim(), dob, nat:nats[i].value.trim(), pos:pos[i].value, type:n.getAttribute('data-type'), room:n.getAttribute('data-room'), meal: mealOn ? !!(meals[i]&&meals[i].checked) : false };
+  });
+  if(typeof window.saveBookingToFirebase==='function'){
+    window.saveBookingToFirebase({
+      phone, bookingCategory:'trip', tripDays: selectedProg.tripDays, tripLabel, tripKey: selectedProgKey,
+      hasAccommodation: selectedProg.hasAccommodation!==false,
+      rooms: activeRooms.map((r,i)=>({roomNum:i+1, roomType:r.rType, roomLabel:ROOM_LABELS[r.rType]})),
+      extraSeats: extra, transportOnlySeats: transportOnly, mealCount, mealTotal, total: grandTotal, requestType:'full', visitors
+    });
+  }
+  if(DISCORD_WEBHOOK){
+    const roomsSummary = activeRooms.map((r,i)=>`غرفة ${i+1}: ${ROOM_LABELS[r.rType]} (${selectedProg.prices[r.rType]*r.rType} ريال)`).join('\n');
+    const discordDetails = visitors.map(v=>`👤 **${v.name}** (${v.type} — ${v.room!=='—'?'غرفة '+v.room:v.type})\n🆔 ${v.id}\n🎂 ${v.dob}\n🌍 ${v.nat}\n📍 ${v.pos}${v.meal?'\n🍽️ وجبة غداء: نعم':''}`).join('\n\n');
+    fetch(DISCORD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({embeds:[{
+      title:'حجز جديد — قافلة نور الكرار', color:6079292,
+      fields:[
+        {name:'الجوال',value:phone||'—',inline:true},
+        {name:'البرنامج',value:tripLabel,inline:true},
+        {name:'عدد الغرف',value:activeRooms.length+' غرف',inline:true},
+        {name:'تفاصيل الغرف',value:roomsSummary||'—'},
+        {name:'كراسي اضافية',value:extra>0?extra+' كرسي':'لا يوجد',inline:true},
+        {name:'نقل فقط',value:transportOnly>0?transportOnly+' شخص':'لا يوجد',inline:true},
+        {name:'الوجبات',value:mealCount>0?(mealCount+' وجبة — '+mealTotal+' ريال'):'لا يوجد',inline:true},
+        {name:'الاجمالي',value:grandTotal+' ريال',inline:true},
+        {name:'المسافرون',value:discordDetails}
+      ], footer:{text:'قافلة نور الكرار'}, timestamp:new Date()
+    }]})}).catch(()=>{});
+  }
+  const roomsWa = activeRooms.map((r,i)=>`%0Aغرفة ${i+1}: ${encodeURIComponent(ROOM_LABELS[r.rType])}`).join('');
+  const waDetails = visitors.map(v=>
+    '%0A----%0A*الاسم:* '+encodeURIComponent(v.name)+
+    '%0A*الهوية:* '+encodeURIComponent(v.id)+
+    '%0A*تاريخ الميلاد:* '+encodeURIComponent(v.dob)+
+    '%0A*الجنسية:* '+encodeURIComponent(v.nat)+
+    '%0A*المقعد:* '+encodeURIComponent(v.pos)+
+    '%0A*النوع:* '+encodeURIComponent(v.type)+
+    (v.room!=='—' ? '%0A*الغرفة:* '+encodeURIComponent('غرفة '+v.room) : '')+
+    (v.meal ? '%0A*وجبة غداء:* نعم' : '')
+  ).join('');
+  const waMsg = '*حجز مكتب نور الكرار لتنظيم الرحلات*%0A%0A'+
+    '*الجوال:* '+(phone||'—')+
+    '%0A*البرنامج:* '+encodeURIComponent(tripLabel)+
+    '%0A*عدد الغرف:* '+activeRooms.length+
+    '%0A*الغرف:*'+roomsWa+
+    '%0A*كراسي اضافية:* '+(extra>0?extra:'لا يوجد')+
+    '%0A*نقل فقط:* '+(transportOnly>0?transportOnly:'لا يوجد')+
+    (mealCount>0 ? ('%0A*الوجبات المضافة:* '+mealCount+' — '+mealTotal+' ريال') : '')+
+    '%0A*الاجمالي:* '+grandTotal+' ريال'+
+    '%0A%0A*بيانات المسافرين:*'+waDetails;
+  const waUrl = 'https://wa.me/'+MY_PHONE+'?text='+waMsg;
+  window.open(waUrl, '_blank');
+  return true;
+}
+window.selectProgram=selectProgram; window.addRoom=addRoom; window.removeRoom=removeRoom;
+window.onRoomTypeChange=onRoomTypeChange; window.changeExtra=changeExtra;
+window.prepareAndSend=prepareAndSend; window.nextStep=nextStep; window.prevStep=prevStep;
+window._onSiteDataLoaded = function(){
+  applySiteConfig();
+  renderTripsList();
+  showPage('home');
+};
+showStep(1);
+let _waitTries=0;
+const _waitLoad=setInterval(()=>{
+  _waitTries++;
+  if(typeof window.loadSiteData==='function'){ clearInterval(_waitLoad); window.loadSiteData(); }
+  else if(_waitTries>150){
+    clearInterval(_waitLoad);
+    window.PROGRAMS=JSON.parse(JSON.stringify(DEFAULT_PROGRAMS)); window.HOTELS=JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+    renderFooterContact(); renderFooterSocial(); renderTripsList(); applyHeroLayout(); renderLatestTripsCategories();
+    showPage('home'); hideLndLoading();
+  }
+},100);
+</script>
+</body>
+</html>

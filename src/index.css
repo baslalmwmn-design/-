@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #146c64;
+    --brand-deep: #0b3f3a;
+    --brand-accent: #c89d46;
+    --brand-cream: #f6f9f8;
+  }
+
+  html {
+    font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: "Amiri", "Cairo", serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom diagonal hero clip paths */
+.hero-clip-left {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+}
+.hero-clip-center {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.hero-clip-right {
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 767px) {
+  .hero-clip-left,
+  .hero-clip-center,
+  .hero-clip-right {
+    clip-path: none;
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

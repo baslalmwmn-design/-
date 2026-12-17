@@ -1,0 +1,380 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Catch-All (Pillar 4.1)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers (Phase 3) ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOrPhoneAuth() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        (request.auth.token.phone_number is string && request.auth.token.phone_number.size() > 0 && request.auth.token.phone_number.size() <= 30)
+      );
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'mshjs747@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isVerifiedOrPhoneAuth() && request.auth.uid == userId;
+    }
+
+    // --- Entity Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUser(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'uid', 'displayName', 'email', 'phone', 'authMethod',
+          'role', 'notificationsEnabled', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'phone', 'authMethod',
+          'role', 'notificationsEnabled', 'readBroadcastIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() <= 150 &&
+        data.phone is string && data.phone.size() <= 30 &&
+        data.authMethod in ['google', 'phone'] &&
+        data.role in ['client', 'admin'] &&
+        data.notificationsEnabled is bool &&
+        (!('readBroadcastIds' in data) || (
+          data.readBroadcastIds is list &&
+          data.readBroadcastIds.size() <= 100 &&
+          (data.readBroadcastIds.size() == 0 || (data.readBroadcastIds[0] is string && data.readBroadcastIds[0].size() <= 128))
+        )) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data is map &&
+        data.keys().hasAll(['email', 'displayName', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'displayName', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 150 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidProgram(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'key', 'title', 'destination', 'tripType', 'order',
+          'soldOut', 'prices', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'key', 'title', 'destination', 'tripType', 'goHijri', 'goGreg',
+          'retHijri', 'retGreg', 'duration', 'hotel', 'airline', 'imgUrl',
+          'notes', 'order', 'soldOut', 'mealOption', 'mealDesc', 'mealPrice',
+          'extraSeatPrice', 'transportOnly', 'transportOnlyPrice', 'prices',
+          'features', 'legs', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.key) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.destination is string && data.destination.size() <= 100 &&
+        data.tripType is string && data.tripType.size() <= 60 &&
+        (!('goHijri' in data) || (data.goHijri is string && data.goHijri.size() <= 60)) &&
+        (!('goGreg' in data) || (data.goGreg is string && data.goGreg.size() <= 60)) &&
+        (!('retHijri' in data) || (data.retHijri is string && data.retHijri.size() <= 60)) &&
+        (!('retGreg' in data) || (data.retGreg is string && data.retGreg.size() <= 60)) &&
+        (!('duration' in data) || (data.duration is string && data.duration.size() <= 60)) &&
+        (!('hotel' in data) || (data.hotel is string && data.hotel.size() <= 160)) &&
+        (!('airline' in data) || (data.airline is string && data.airline.size() <= 100)) &&
+        (!('imgUrl' in data) || (data.imgUrl is string && data.imgUrl.size() <= 600)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1200)) &&
+        data.order is number &&
+        data.soldOut is bool &&
+        (!('mealOption' in data) || data.mealOption in ['none', 'free', 'ondemand']) &&
+        (!('mealDesc' in data) || (data.mealDesc is string && data.mealDesc.size() <= 200)) &&
+        (!('mealPrice' in data) || (data.mealPrice is number && data.mealPrice >= 0)) &&
+        (!('extraSeatPrice' in data) || (data.extraSeatPrice is number && data.extraSeatPrice >= 0)) &&
+        (!('transportOnly' in data) || data.transportOnly is bool) &&
+        (!('transportOnlyPrice' in data) || (data.transportOnlyPrice is number && data.transportOnlyPrice >= 0)) &&
+        data.prices is map && data.prices.keys().size() <= 10 &&
+        (!('features' in data) || (
+          data.features is list &&
+          data.features.size() <= 25 &&
+          (data.features.size() == 0 || (data.features[0] is string && data.features[0].size() <= 150))
+        )) &&
+        (!('legs' in data) || (
+          data.legs is list &&
+          data.legs.size() <= 12 &&
+          (data.legs.size() == 0 || data.legs[0] is map)
+        )) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidHotelOption(data) {
+      return data is map &&
+        data.keys().hasAll(['title', 'city', 'order', 'prices', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'title', 'city', 'imgUrl', 'notes', 'order', 'prices', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.city is string && data.city.size() <= 80 &&
+        (!('imgUrl' in data) || (data.imgUrl is string && data.imgUrl.size() <= 600)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        data.order is number &&
+        data.prices is map && data.prices.keys().size() <= 10 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'userId', 'bookingCategory', 'tripTitle', 'phone',
+          'rooms', 'visitors', 'total', 'approved', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'bookingCategory', 'tripKey', 'tripTitle', 'hotelId', 'hotelTitle',
+          'goDate', 'retDate', 'nights', 'phone', 'transportOnly', 'extraSeats',
+          'extraMeals', 'rooms', 'visitors', 'total', 'approved', 'status',
+          'busNumber', 'roomNos', 'mealAdj', 'adminNotes', 'invoiceData',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.bookingCategory in ['trip', 'hotel'] &&
+        (!('tripKey' in data) || (data.tripKey is string && data.tripKey.size() <= 100)) &&
+        data.tripTitle is string && data.tripTitle.size() >= 1 && data.tripTitle.size() <= 180 &&
+        (!('hotelId' in data) || (data.hotelId is string && data.hotelId.size() <= 100)) &&
+        (!('hotelTitle' in data) || (data.hotelTitle is string && data.hotelTitle.size() <= 180)) &&
+        (!('goDate' in data) || (data.goDate is string && data.goDate.size() <= 60)) &&
+        (!('retDate' in data) || (data.retDate is string && data.retDate.size() <= 60)) &&
+        (!('nights' in data) || (data.nights is number && data.nights >= 0 && data.nights <= 90)) &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 30 &&
+        (!('transportOnly' in data) || data.transportOnly is bool) &&
+        (!('extraSeats' in data) || (data.extraSeats is number && data.extraSeats >= 0 && data.extraSeats <= 50)) &&
+        (!('extraMeals' in data) || (data.extraMeals is number && data.extraMeals >= 0 && data.extraMeals <= 50)) &&
+        data.rooms is map && data.rooms.keys().size() <= 10 &&
+        data.visitors is list && data.visitors.size() >= 1 && data.visitors.size() <= 60 &&
+        data.visitors[0] is map &&
+        data.total is number && data.total >= 0 &&
+        data.approved is bool &&
+        data.status in ['pending', 'approved', 'cancelled'] &&
+        (!('busNumber' in data) || (data.busNumber is string && data.busNumber.size() <= 30)) &&
+        (!('roomNos' in data) || (data.roomNos is map && data.roomNos.keys().size() <= 60)) &&
+        (!('mealAdj' in data) || (data.mealAdj is map && data.mealAdj.keys().size() <= 60)) &&
+        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500)) &&
+        (!('invoiceData' in data) || (data.invoiceData is map && data.invoiceData.keys().size() <= 25)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'userId', 'title', 'message', 'type', 'senderName',
+          'read', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'title', 'message', 'type', 'bookingId', 'senderName',
+          'read', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+        data.type in ['status', 'message', 'broadcast'] &&
+        (!('bookingId' in data) || (data.bookingId is string && data.bookingId.size() <= 128)) &&
+        data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 100 &&
+        data.read is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSettings(data) {
+      return data is map &&
+        data.keys().hasAll(['updatedAt']) &&
+        data.keys().size() <= 45 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSheetMeta(data) {
+      return data is map &&
+        data.keys().hasAll(['updatedAt']) &&
+        data.keys().size() <= 45 &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Users (PII isolated to Owner + Admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isVerifiedOrPhoneAuth() && existing().uid == request.auth.uid);
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role == 'client' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerifiedOrPhoneAuth() &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'email', 'phone', 'authMethod',
+              'notificationsEnabled', 'readBroadcastIds', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 2. Admins Registry
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isBootstrappedAdmin() && isValidAdminRecord(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(userId) && isBootstrappedAdmin() && isValidAdminRecord(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && isBootstrappedAdmin();
+    }
+
+    // 3. Programs (Public catalog, Admin write)
+    match /programs/{programId} {
+      allow get: if isValidId(programId);
+      allow list: if true;
+      allow create: if isValidId(programId) && isAdmin() && isValidProgram(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(programId) && isAdmin() && isValidProgram(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(programId) && isAdmin();
+    }
+
+    // 4. Hotels (Public catalog, Admin write)
+    match /hotels/{hotelId} {
+      allow get: if isValidId(hotelId);
+      allow list: if true;
+      allow create: if isValidId(hotelId) && isAdmin() && isValidHotelOption(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(hotelId) && isAdmin() && isValidHotelOption(incoming()) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(hotelId) && isAdmin();
+    }
+
+    // 5. Bookings (Owner + Admin)
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (isAdmin() || (isVerifiedOrPhoneAuth() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedOrPhoneAuth() && existing().userId == request.auth.uid);
+
+      allow create: if isValidId(bookingId) &&
+        isVerifiedOrPhoneAuth() &&
+        isValidBooking(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            incoming().userId == request.auth.uid &&
+            incoming().approved == false &&
+            incoming().status == 'pending'
+          )
+        );
+
+      allow update: if isValidId(bookingId) &&
+        isVerifiedOrPhoneAuth() &&
+        isValidBooking(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().userId == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'cancelled' &&
+            incoming().approved == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    // 6. Notifications & Admin Messages
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && (
+        isAdmin() ||
+        (isVerifiedOrPhoneAuth() && (existing().userId == request.auth.uid || existing().userId == 'all'))
+      );
+      allow list: if isAdmin() || (
+        isVerifiedOrPhoneAuth() && (existing().userId == request.auth.uid || existing().userId == 'all')
+      );
+
+      allow create: if isValidId(notifId) &&
+        isAdmin() &&
+        isValidNotification(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(notifId) &&
+        isVerifiedOrPhoneAuth() &&
+        isValidNotification(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(notifId) && isAdmin();
+    }
+
+    // 7. Settings (siteConfig public get; operational configs Admin-only)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'siteConfig' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // 8. SheetMeta (Admin-only)
+    match /sheetMeta/{metaId} {
+      allow get: if isValidId(metaId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(metaId) && isAdmin() && isValidSheetMeta(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(metaId) && isAdmin();
+    }
+  }
+}
